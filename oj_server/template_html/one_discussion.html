@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{title}} - CodeMaster讨论区</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-50">
+  <header class="fixed w-full top-0 z-50 bg-white/90 backdrop-blur-sm shadow-sm">
+    <div class="container mx-auto px-4">
+      <div class="flex justify-between items-center h-16">
+        <a href="/" class="flex items-center space-x-2">
+          <div class="w-10 h-10 rounded-lg bg-primary flex items-center justify-center">
+            <i class="fa fa-code text-white text-xl"></i>
+          </div>
+          <span class="text-xl font-bold text-primary">CodeMaster</span>
+        </a>
+        
+        <nav class="hidden md:flex space-x-6">
+          <a href="/" class="text-gray-700 hover:text-primary">首页</a>
+          <a href="/all_questions" class="text-gray-700 hover:text-primary">题库</a>
+          <a href="/all_discussions" class="text-primary font-medium">讨论</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="pt-24 pb-16 container mx-auto px-4">
+    <!-- 文章标题区 -->
+    <div class="bg-white rounded-2xl p-6 mb-6">
+      <div class="flex items-center mb-4">
+        <span class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded mr-2">{{category}}</span>
+        <span class="text-gray-500 text-sm"><i class="fa fa-tag mr-1"></i> {{tags}}</span>
+      </div>
+      
+      <h1 class="text-2xl font-bold mb-4">{{title}}</h1>
+      
+      <div class="flex items-center text-sm text-gray-500 mb-6">
+        <span class="mr-4">作者: {{author_id}}</span>
+        <span class="mr-4"><i class="fa fa-clock-o mr-1"></i> {{create_time}}</span>
+        <span class="mr-4"><i class="fa fa-eye mr-1"></i> 浏览: {{view_count}}</span>
+        <span><i class="fa fa-comment mr-1"></i> 回复: {{reply_count}}</span>
+      </div>
+      
+      <div class="prose max-w-none">
+        <p class="text-gray-700 leading-relaxed">{{content}}</p>
+      </div>
+    </div>
+
+    <!-- 回复区 -->
+    <div class="bg-white rounded-2xl p-6 mb-6">
+      <h2 class="text-xl font-bold mb-6">评论区 ({{reply_count}})</h2>
+      
+      <!-- 评论输入框 -->
+      <div class="mb-8">
+        <textarea placeholder="写下你的评论..." 
+          class="w-full p-4 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary/50 focus:border-primary resize-none"
+          rows="4"></textarea>
+        <div class="flex justify-end mt-3">
+          <button class="px-4 py-2 bg-primary text-white rounded-lg">发布评论</button>
+        </div>
+      </div>
+      
+      <!-- 评论列表 -->
+      <div class="space-y-6">
+        {{#comment_list}}
+        <div class="border-b border-gray-100 pb-6 last:border-0 last:pb-0">
+          <div class="flex items-start">
+            <img src="https://picsum.photos/id/{{author_id}}/40/40" alt="用户头像" class="w-10 h-10 rounded-full mr-3">
+            <div class="flex-1">
+              <div class="flex justify-between items-center mb-1">
+                <span class="font-medium">{{author_id}}</span>
+                <span class="text-sm text-gray-500">{{create_time}}</span>
+              </div>
+              <p class="text-gray-700">{{content}}</p>
+              <div class="flex items-center mt-2 text-sm text-gray-500">
+                <button class="hover:text-primary"><i class="fa fa-thumbs-up mr-1"></i> 点赞</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        {{/comment_list}}
+      </div>
+    </div>
+  </main>
+</body>
+</html>

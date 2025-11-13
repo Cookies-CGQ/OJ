@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>竞赛 - CodeMaster 在线编程评测平台</title>
+  <!-- 引入Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- 引入Font Awesome -->
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  
+  <!-- 配置Tailwind自定义颜色和字体 -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#165DFF',
+            secondary: '#36CFC9',
+            accent: '#722ED1',
+            dark: '#1D2129',
+            light: '#F2F3F5'
+          },
+          fontFamily: {
+            inter: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      }
+    }
+  </script>
+  
+  <style type="text/tailwindcss">
+    @layer utilities {
+      .content-auto {
+        content-visibility: auto;
+      }
+      .text-shadow {
+        text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      }
+      .transition-navbar {
+        transition: background-color 0.3s, box-shadow 0.3s, padding 0.3s;
+      }
+      .countdown-item {
+        @apply bg-white rounded-lg shadow-sm p-3 text-center min-w-[60px];
+      }
+      .countdown-number {
+        @apply text-xl md:text-2xl font-bold text-primary;
+      }
+      .countdown-label {
+        @apply text-xs text-gray-500 mt-1;
+      }
+    }
+  </style>
+</head>
+
+<body class="font-inter bg-gray-50 text-dark antialiased">
+  <div class="container mx-auto flex flex-col min-h-screen">
+    <!-- 导航栏 -->
+    <header id="navbar" class="transition-navbar fixed w-full top-0 z-50 bg-white/90 backdrop-blur-sm shadow-sm">
+      <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-16 md:h-20">
+          <!-- Logo -->
+          <div class="flex items-center">
+            <a href="/" class="flex items-center space-x-2">
+              <div class="w-10 h-10 rounded-lg bg-primary flex items-center justify-center">
+                <i class="fa fa-code text-white text-xl"></i>
+              </div>
+              <span class="text-xl font-bold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">CodeMaster</span>
+            </a>
+          </div>
+          
+          <!-- 桌面导航 -->
+          <nav class="hidden md:flex space-x-8">
+            <a href="/" class="text-gray-700 hover:text-primary transition-colors font-medium flex items-center">
+              <i class="fa fa-home mr-1"></i> 首页
+            </a>
+            <a href="/all_questions" class="text-gray-700 hover:text-primary transition-colors font-medium flex items-center">
+              <i class="fa fa-book mr-1"></i> 题库
+            </a>
+            <a href="/contests" class="text-primary border-b-2 border-primary pb-1 font-medium flex items-center">
+              <i class="fa fa-trophy mr-1"></i> 竞赛
+            </a>
+            <a href="/all_discussions" class="text-gray-700 hover:text-primary transition-colors font-medium flex items-center">
+              <i class="fa fa-comments mr-1"></i> 讨论
+            </a>
+            <a href="#" class="text-gray-700 hover:text-primary transition-colors font-medium flex items-center">
+              <i class="fa fa-briefcase mr-1"></i> 求职
+            </a>
+          </nav>
+          
+          <!-- 登录/注册按钮 -->
+          <div class="hidden md:flex items-center space-x-4">
+            <a href="/login" class="px-4 py-2 rounded-md text-primary border border-primary hover:bg-primary/5 transition-colors font-medium">登录</a>
+            <a href="/register" class="px-4 py-2 rounded-md bg-primary text-white hover:bg-primary/90 transition-colors font-medium shadow-sm hover:shadow">注册</a>
+          </div>
+          
+          <!-- 移动端菜单按钮 -->
+          <button id="menu-toggle" class="md:hidden text-gray-700 focus:outline-none">
+            <i class="fa fa-bars text-xl"></i>
+          </button>
+        </div>
+      </div>
+      
+      <!-- 移动端导航菜单 -->
+      <div id="mobile-menu" class="md:hidden hidden bg-white border-t shadow-md">
+        <div class="container mx-auto px-4 py-3 space-y-3">
+          <a href="/" class="block py-2 text-gray-700 hover:text-primary transition-colors font-medium">
+            <i class="fa fa-home mr-2"></i> 首页
+          </a>
+          <a href="/all_questions" class="block py-2 text-gray-700 hover:text-primary transition-colors font-medium">
+            <i class="fa fa-book mr-2"></i> 题库
+          </a>
+          <a href="/contests" class="block py-2 text-primary font-medium">
+            <i class="fa fa-trophy mr-2"></i> 竞赛
+          </a>
+          <a href="/all_discussions" class="block py-2 text-gray-700 hover:text-primary transition-colors font-medium">
+            <i class="fa fa-comments mr-2"></i> 讨论
+          </a>
+          <a href="#" class="block py-2 text-gray-700 hover:text-primary transition-colors font-medium">
+            <i class="fa fa-briefcase mr-2"></i> 求职
+          </a>
+          <div class="flex space-x-3 pt-2 border-t">
+            <a href="/login" class="flex-1 text-center px-4 py-2 rounded-md text-primary border border-primary hover:bg-primary/5 transition-colors font-medium">登录</a>
+            <a href="/register" class="flex-1 text-center px-4 py-2 rounded-md bg-primary text-white hover:bg-primary/90 transition-colors font-medium">注册</a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 主内容区 -->
+    <main class="flex-grow pt-16 md:pt-20">
+      <!-- 页面标题区 -->
+      <section class="bg-gradient-to-br from-primary/5 to-accent/5 py-12 md:py-20">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="max-w-3xl">
+            <h1 class="text-[clamp(1.8rem,4vw,3rem)] font-bold leading-tight text-dark mb-4 text-shadow">
+              编程竞赛
+            </h1>
+            <p class="text-gray-600 text-lg mb-6">
+              参与实时编程竞赛，挑战自我，与全球开发者一较高下，提升你的编程技能和解决问题的能力
+            </p>
+            <div class="flex flex-wrap gap-3">
+              <a href="#upcoming" class="inline-flex items-center px-5 py-2 bg-primary text-white rounded-lg font-medium shadow-sm hover:shadow transition-all">
+                <i class="fa fa-calendar mr-2"></i> 即将开始
+              </a>
+              <a href="#past" class="inline-flex items-center px-5 py-2 bg-white text-primary border border-primary rounded-lg font-medium hover:bg-gray-50 transition-all">
+                <i class="fa fa-history mr-2"></i> 历史竞赛
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+      
+      <!-- 进行中的竞赛 -->
+      <section class="py-12 bg-white">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 class="text-2xl md:text-3xl font-bold mb-8">正在进行的竞赛</h2>
+          
+          <div class="grid md:grid-cols-2 gap-6">
+            <!-- 竞赛卡片 -->
+            <div class="bg-light rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow border border-gray-100">
+              <div class="p-6">
+                <div class="flex justify-between items-start mb-4">
+                  <div>
+                    <span class="inline-block px-3 py-1 text-xs font-medium bg-red-100 text-red-800 rounded-full mb-3">
+                      <i class="fa fa-clock-o mr-1"></i> 进行中
+                    </span>
+                    <h3 class="text-xl font-bold mb-1">算法挑战赛 2023</h3>
+                    <p class="text-gray-600 text-sm">由 CodeMaster 官方举办</p>
+                  </div>
+                  <div class="bg-white rounded-lg px-3 py-2 shadow-sm">
+                    <div class="text-sm text-gray-500">剩余时间</div>
+                    <div class="font-semibold text-primary">2h 35m</div>
+                  </div>
+                </div>
+                
+                <p class="text-gray-700 mb-6">
+                  本次竞赛将考察参赛者在算法设计与优化方面的能力，包含多种难度的题目，适合有一定编程基础的开发者参与。
+                </p>
+                
+                <div class="flex flex-wrap gap-3 mb-6">
+                  <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm">算法</span>
+                  <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm">数据结构</span>
+                  <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm">中等难度</span>
+                </div>
+                
+                <div class="flex justify-between items-center">
+                  <div class="flex items-center text-gray-600 text-sm">
+                    <div class="flex items-center mr-4">
+                      <i class="fa fa-user mr-1"></i> 1,254 人参与
+                    </div>
+                    <div class="flex items-center">
+                      <i class="fa fa-flag mr-1"></i> 25 题
+                    </div>
+                  </div>
+                  <a href="/contest/algorithm-2023" class="px-4 py-2 bg-primary text-white rounded-lg font-medium hover:bg-primary/90 transition-colors">
+                    进入竞赛
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      
+      <!-- 即将开始的竞赛 -->
+      <section id="upcoming" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 class="text-2xl md:text-3xl font-bold mb-8">即将开始的竞赛</h2>
+          
+          <!-- 重点竞赛 -->
+          <div class="bg-gradient-to-r from-primary to-accent rounded-2xl overflow-hidden shadow-lg mb-10 text-white">
+            <div class="p-6 md:p-8 flex flex-col md:flex-row">
+              <div class="md:w-2/3 mb-6 md:mb-0 md:pr-8">
+                <span class="inline-block px-3 py-1 text-xs font-medium bg-white/20 backdrop-blur-sm rounded-full mb-4">
+                  重点赛事
+                </span>
+                <h3 class="text-2xl md:text-3xl font-bold mb-3">全球编程总决赛</h3>
+                <p class="text-white/90 mb-6">
+                  一年一度的全球顶级编程赛事，汇聚全球顶尖开发者，共同角逐冠军荣誉和丰厚奖金。赛事将涵盖算法、人工智能、系统设计等多个领域。
+                </p>
+                
+                <div class="flex flex-wrap gap-3 mb-6">
+                  <span class="px-3 py-1 bg-white/10 backdrop-blur-sm rounded-full text-sm">综合</span>
+                  <span class="px-3 py-1 bg-white/10 backdrop-blur-sm rounded-full text-sm">高难度</span>
+                  <span class="px-3 py-1 bg-white/10 backdrop-blur-sm rounded-full text-sm">团队赛</span>
+                  <span class="px-3 py-1 bg-white/10 backdrop-blur-sm rounded-full text-sm">$100,000 奖金</span>
+                </div>
+                
+                <div class="flex flex-wrap gap-4">
+                  <a href="/contest/global-finals" class="px-5 py-2.5 bg-white text-primary rounded-lg font-medium hover:bg-gray-100 transition-colors shadow-sm">
+                    查看详情
+                  </a>
+                  <a href="/contest/global-finals/register" class="px-5 py-2.5 bg-white/20 backdrop-blur-sm text-white border border-white/30 rounded-lg font-medium hover:bg-white/30 transition-colors">
+                    立即报名
+                  </a>
+                </div>
+              </div>
+              
+              <div class="md:w-1/3 flex flex-col items-center md:items-end justify-center">
+                <div class="text-center md:text-right mb-4">
+                  <div class="text-white/90 text-sm">比赛开始于</div>
+                  <div class="font-semibold text-lg">2023年12月15日 10:00</div>
+                </div>
+                
+                <div class="flex gap-2 md:gap-3">
+                  <div class="countdown-item">
+                    <div id="days" class="countdown-number">15</div>
+                    <div class="countdown-label">天</div>
+                  </div>
+                  <div class="countdown-item">
+                    <div id="hours" class="countdown-number">08</div>
+                    <div class="countdown-label">时</div>
+                  </div>
+                  <div class="countdown-item">
+                    <div id="minutes" class="countdown-number">45</div>
+                    <div class="countdown-label">分</div>
+                  </div>
+                  <div class="countdown-item">
+                    <div id="seconds" class="countdown-number">33</div>
+                    <div class="countdown-label">秒</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- 其他即将开始的竞赛 -->
+          <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- 竞赛卡片 1 -->
+            <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow border border-gray-100">
+              <div class="p-5">
+                <div class="flex justify-between items-start mb-3">
+                  <div>
+                    <span class="inline-block px-2.5 py-1 text-xs font-medium bg-blue-100 text-blue-800 rounded-full mb-2">
+                      入门级
+                    </span>
+                    <h3 class="text-lg font-bold mb-1">Python 基础挑战赛</h3>
+                    <p class="text-gray-600 text-sm">适合编程初学者</p>
+                  </div>
+                </div>
+                
+                <p class="text-gray-700 text-sm mb-4 line-clamp-2">
+                  专为Python初学者设计的竞赛，题目涵盖基础语法、数据类型和简单算法。
+                </p>
+                
+                <div class="flex flex-wrap gap-2 mb-4">
+                  <span class="px-2 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">Python</span>
+                  <span class="px-2 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">入门</span>
+                </div>
+                
+                <div class="pt-3 border-t border-gray-100">
+                  <div class="flex justify-between items-center text-sm">
+                    <div class="text-gray-600">
+                      <i class="fa fa-calendar mr-1"></i> 11月20日 14:00
+                    </div>
+                    <a href="#" class="text-primary font-medium hover:underline">报名</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <!-- 竞赛卡片 2 -->
+            <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow border border-gray-100">
+              <div class="p-5">
+                <div class="flex justify-between items-start mb-3">
+                  <div>
+                    <span class="inline-block px-2.5 py-1 text-xs font-medium bg-yellow-100 text-yellow-800 rounded-full mb-2">
+                      中级
+                    </span>
+                    <h3 class="text-lg font-bold mb-1">前端开发创新赛</h3>
+                    <p class="text-gray-600 text-sm">Web前端技术比拼</p>
+                  </div>
+                </div>
+                
+                <p class="text-gray-700 text-sm mb-4 line-clamp-2">
+                  考察HTML、CSS和JavaScript技能，解决实际前端开发问题，实现交互效果。
+                </p>
+                
+                <div class="flex flex-wrap gap-2 mb-4">
+                  <span class="px-2 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">HTML/CSS</span>
+                  <span class="px-2 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">JavaScript</span>
+                  <span class="px-2 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">中级</span>
+                </div>
+                
+                <div class="pt-3 border-t border-gray-100">
+                  <div class="flex justify-between items-center text-sm">
+                    <div class="text-gray-600">
+                      <i class="fa fa-calendar mr-1"></i> 11月25日 09:30
+                    </div>
+                    <a href="#" class="text-primary font-medium hover:underline">报名</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <!-- 竞赛卡片 3 -->
+            <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow border border-gray-100">
+              <div class="p-5">
+                <div class="flex justify-between items-start mb-3">
+                  <div>
+                    <span class="inline-block px-2.5 py-1 text-xs font-medium bg-red-100 text-red-800 rounded-full mb-2">
+                      高级
+                    </span>
+                    <h3 class="text-lg font-bold mb-1">算法优化精英赛</h3>
+                    <p class="text-gray-600 text-sm">挑战极限性能</p>
+                  </div>
+                </div>
+                
+                <p class="text-gray-700 text-sm mb-4 line-clamp-2">
+                  面向有经验的开发者，题目需要高效算法和优化技巧，考验代码性能。
+                </p>
+                
+                <div class="flex flex-wrap gap-2 mb-4">
+                  <span class="px-2 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">算法</span>
+                  <span class="px-2 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">优化</span>
+                  <span class="px-2 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">高级</span>
+                </div>
+                
+                <div class="pt-3 border-t border-gray-100">
+                  <div class="flex justify-between items-center text-sm">
+                    <div class="text-gray-600">
+                      <i class="fa fa-calendar mr-1"></i> 12月05日 13:00
+                    </div>
+                    <a href="#" class="text-primary font-medium hover:underline">报名</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="mt-8 text-center">
+            <a href="/contests/upcoming" class="inline-flex items-center px-5 py-2.5 border border-primary text-primary rounded-lg font-medium hover:bg-primary/5 transition-colors">
+              查看更多即将开始的竞赛 <i class="fa fa-angle-right ml-2"></i>
+            </a>
+          </div>
+        </div>
+      </section>
+      
+      <!-- 历史竞赛 -->
+      <section id="past" class="py-16 bg-white">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-8">
+            <h2 class="text-2xl md:text-3xl font-bold">历史竞赛</h2>
+            <div class="mt-4 md:mt-0 flex gap-2">
+              <div class="relative">
+                <select class="appearance-none bg-light border border-gray-200 rounded-lg px-4 py-2 pr-8 focus:outline-none focus:ring-2 focus:ring-primary/50">
+                  <option>所有类型</option>
+                  <option>算法竞赛</option>
+                  <option>前端开发</option>
+                  <option>后端开发</option>
+                  <option>人工智能</option>
+                </select>
+                <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-gray-700">
+                  <i class="fa fa-chevron-down text-xs"></i>
+                </div>
+              </div>
+              
+              <div class="relative">
+                <select class="appearance-none bg-light border border-gray-200 rounded-lg px-4 py-2 pr-8 focus:outline-none focus:ring-2 focus:ring-primary/50">
+                  <option>最近3个月</option>
+                  <option>最近6个月</option>
+                  <option>最近1年</option>
+                  <option>所有时间</option>
+                </select>
+                <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-gray-700">
+                  <i class="fa fa-chevron-down text-xs"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- 历史竞赛表格 -->
+          <div class="bg-white rounded-2xl shadow-sm overflow-hidden border border-gray-100">
+            <table class="w-full">
+              <thead>
+                <tr class="bg-gray-50 border-b">
+                  <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">竞赛名称</th>
+                  <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">日期</th>
+                  <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">参与人数</th>
+                  <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">题目数量</th>
+                  <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">难度</th>
+                  <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">操作</th>
+                </tr>
+              </thead>
+              <tbody>
+                <!-- 竞赛行 1 -->
+                <tr class="border-b hover:bg-gray-50 transition-colors">
+                  <td class="px-6 py-4">
+                    <a href="#" class="font-medium hover:text-primary transition-colors">数据结构专题赛</a>
+                    <div class="text-sm text-gray-500 mt-0.5">专注于树、图、堆等数据结构的应用</div>
+                  </td>
+                  <td class="px-6 py-4 text-gray-700">2023-10-15</td>
+                  <td class="px-6 py-4 text-gray-700">876</td>
+                  <td class="px-6 py-4 text-gray-700">15</td>
+                  <td class="px-6 py-4">
+                    <span class="px-2 py-1 text-xs font-medium bg-yellow-100 text-yellow-800 rounded-full">中等</span>
+                  </td>
+                  <td class="px-6 py-4">
+                    <a href="#" class="text-primary hover:underline text-sm">查看结果</a>
+                  </td>
+                </tr>
+                
+                <!-- 竞赛行 2 -->
+                <tr class="border-b hover:bg-gray-50 transition-colors">
+                  <td class="px-6 py-4">
+                    <a href="#" class="font-medium hover:text-primary transition-colors">机器学习入门赛</a>
+                    <div class="text-sm text-gray-500 mt-0.5">基础分类与回归问题</div>
+                  </td>
+                  <td class="px-6 py-4 text-gray-700">2023-09-28</td>
+                  <td class="px-6 py-4 text-gray-700">542</td>
+                  <td class="px-6 py-4 text-gray-700">8</td>
+                  <td class="px-6 py-4">
+                    <span class="px-2 py-1 text-xs font-medium bg-yellow-100 text-yellow-800 rounded-full">中等</span>
+                  </td>
+                  <td class="px-6 py-4">
+                    <a href="#" class="text-primary hover:underline text-sm">查看结果</a>
+                  </td>
+                </tr>
+                
+                <!-- 竞赛行 3 -->
+                <tr class="border-b hover:bg-gray-50 transition-colors">
+                  <td class="px-6 py-4">
+                    <a href="#" class="font-medium hover:text-primary transition-colors">C++ 性能优化赛</a>
+                    <div class="text-sm text-gray-500 mt-0.5">代码效率与内存优化挑战</div>
+                  </td>
+                  <td class="px-6 py-4 text-gray-700">2023-09-10</td>
+                  <td class="px-6 py-4 text-gray-700">328</td>
+                  <td class="px-6 py-4 text-gray-700">12</td>
+                  <td class="px-6 py-4">
+                    <span class="px-2 py-1 text-xs font-medium bg-red-100 text-red-800 rounded-full">困难</span>
+                  </td>
+                  <td class="px-6 py-4">
+                    <a href="#" class="text-primary hover:underline text-sm">查看结果</a>
+                  </td>
+                </tr>
+                
+                <!-- 竞赛行 4 -->
+                <tr class="hover:bg-gray-50 transition-colors">
+                  <td class="px-6 py-4">
+                    <a href="#" class="font-medium hover:text-primary transition-colors">Web安全挑战赛</a>
+                    <div class="text-sm text-gray-500 mt-0.5">常见漏洞识别与防御</div>
+                  </td>
+                  <td class="px-6 py-4 text-gray-700">2023-08-25</td>
+                  <td class="px-6 py-4 text-gray-700">615</td>
+                  <td class="px-6 py-4 text-gray-700">10</td>
+                  <td class="px-6 py-4">
+                    <span class="px-2 py-1 text-xs font-medium bg-red-100 text-red-800 rounded-full">困难</span>
+                  </td>
+                  <td class="px-6 py-4">
+                    <a href="#" class="text-primary hover:underline text-sm">查看结果</a>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          
+          <!-- 分页 -->
+          <div class="mt-8 flex justify-center">
+            <nav class="flex items-center gap-1">
+              <a href="#" class="px-3 py-2 rounded-lg border border-gray-200 text-gray-500 hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+                <i class="fa fa-angle-left"></i>
+              </a>
+              <a href="#" class="px-3 py-2 rounded-lg border border-primary bg-primary text-white">1</a>
+              <a href="#" class="px-3 py-2 rounded-lg border border-gray-200 hover:bg-gray-50">2</a>
+              <a href="#" class="px-3 py-2 rounded-lg border border-gray-200 hover:bg-gray-50">3</a>
+              <span class="px-3 py-2 text-gray-500">...</span>
+              <a href="#" class="px-3 py-2 rounded-lg border border-gray-200 hover:bg-gray-50">12</a>
+              <a href="#" class="px-3 py-2 rounded-lg border border-gray-200 text-gray-700 hover:bg-gray-50">
+                <i class="fa fa-angle-right"></i>
+              </a>
+            </nav>
+          </div>
+        </div>
+      </section>
+      
+      <!-- 竞赛规则 -->
+      <section class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 class="text-2xl md:text-3xl font-bold mb-8 text-center">竞赛规则</h2>
+          
+          <div class="max-w-3xl mx-auto bg-white rounded-2xl shadow-sm p-6 md:p-8">
+            <div class="space-y-6">
+              <div>
+                <h3 class="text-xl font-bold mb-3 flex items-center">
+                  <span class="w-6 h-6 rounded-full bg-primary text-white flex items-center justify-center text-sm mr-2">1</span>
+                  基本规则
+                </h3>
+                <ul class="pl-8 space-y-2 text-gray-700 list-disc">
+                  <li>所有竞赛均在线上进行，参赛者需在规定时间内完成题目。</li>
+                  <li>可使用指定的编程语言（C/C++、Java、Python等）进行答题。</li>
+                  <li>系统会自动评判提交的代码，根据通过的测试用例数量给予分数。</li>
+                </ul>
+              </div>
+              
+              <div>
+                <h3 class="text-xl font-bold mb-3 flex items-center">
+                  <span class="w-6 h-6 rounded-full bg-primary text-white flex items-center justify-center text-sm mr-2">2</span>
+                  评分标准
+                </h3>
+                <ul class="pl-8 space-y-2 text-gray-700 list-disc">
+                  <li>每道题目有不同的分值，根据难度从100到500分不等。</li>
+                  <li>解题时间会影响最终得分，越早解决问题得分越高。</li>
+                  <li>提交错误会有惩罚时间，计入最终排名时间。</li>
+                </ul>
+              </div>
+              
+              <div>
+                <h3 class="text-xl font-bold mb-3 flex items-center">
+                  <span class="w-6 h-6 rounded-full bg-primary text-white flex items-center justify-center text-sm mr-2">3</span>
+                  禁止行为
+                </h3>
+                <ul class="pl-8 space-y-2 text-gray-700 list-disc">
+                  <li>禁止抄袭他人代码或与他人合作解题（团队赛除外）。</li>
+                  <li>禁止使用自动化工具或脚本提交答案。</li>
+                  <li>禁止攻击评测系统或干扰其他参赛者。</li>
+                </ul>
+              </div>
+              
+              <div>
+                <h3 class="text-xl font-bold mb-3 flex items-center">
+                  <span class="w-6 h-6 rounded-full bg-primary text-white flex items-center justify-center text-sm mr-2">4</span>
+                  奖励机制
+                </h3>
+                <ul class="pl-8 space-y-2 text-gray-700 list-disc">
+                  <li>每次竞赛排名前10%的参赛者将获得积分奖励。</li>
+                  <li>大型赛事设有现金奖励或实物奖品。</li>
+                  <li>年度积分排名前列者将获得认证证书和就业推荐机会。</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      
+      <!-- 行动召唤 -->
+      <section class="py-20 bg-gradient-to-r from-primary to-accent text-white">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold mb-6">准备好参加下一场竞赛了吗？</h2>
+          <p class="text-white/90 max-w-2xl mx-auto text-lg mb-10">
+            注册账号，不错过任何一场精彩赛事，与全球开发者一同竞技，提升自我
+          </p>
+          <a href="/register" class="inline-block px-8 py-3 bg-white text-primary rounded-lg font-medium shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all text-lg">
+            立即注册，参与竞赛 <i class="fa fa-trophy ml-2"></i>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="bg-dark text-white pt-16 pb-8">
+      <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-10 mb-12">
+          <!-- 关于我们 -->
+          <div>
+            <div class="flex items-center space-x-2 mb-6">
+              <div class="w-10 h-10 rounded-lg bg-white flex items-center justify-center">
+                <i class="fa fa-code text-primary text-xl"></i>
+              </div>
+              <span class="text-xl font-bold">CodeMaster</span>
+            </div>
+            <p class="text-gray-400 mb-6">
+              专注于编程教育和技能提升的在线评测平台，助力每一位开发者成长。
+            </p>
+            <div class="flex space-x-4">
+              <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                <i class="fa fa-github text-xl"></i>
+              </a>
+              <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                <i class="fa fa-twitter text-xl"></i>
+              </a>
+              <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                <i class="fa fa-linkedin text-xl"></i>
+              </a>
+              <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                <i class="fa fa-weixin text-xl"></i>
+              </a>
+            </div>
+          </div>
+          
+          <!-- 快速链接 -->
+          <div>
+            <h3 class="text-lg font-semibold mb-6">快速链接</h3>
+            <ul class="space-y-3">
+              <li><a href="#" class="text-gray-400 hover:text-white transition-colors">首页</a></li>
+              <li><a href="/all_questions" class="text-gray-400 hover:text-white transition-colors">题库</a></li>
+              <li><a href="/contests" class="text-gray-400 hover:text-white transition-colors">竞赛</a></li>
+              <li><a href="#" class="text-gray-400 hover:text-white transition-colors">排行榜</a></li>
+              <li><a href="#" class="text-gray-400 hover:text-white transition-colors">社区</a></li>
+            </ul>
+          </div>
+          
+          <!-- 资源 -->
+          <div>
+            <h3 class="text-lg font-semibold mb-6">资源</h3>
+            <ul class="space-y-3">
+              <li><a href="#" class="text-gray-400 hover:text-white transition-colors">帮助中心</a></li>
+              <li><a href="#" class="text-gray-400 hover:text-white transition-colors">教程</a></li>
+              <li><a href="#" class="text-gray-400 hover:text-white transition-colors">API文档</a></li>
+              <li><a href="#" class="text-gray-400 hover:text-white transition-colors">常见问题</a></li>
+              <li><a href="#" class="text-gray-400 hover:text-white transition-colors">联系我们</a></li>
+            </ul>
+          </div>
+          
+          <!-- 订阅 -->
+          <div>
+            <h3 class="text-lg font-semibold mb-6">订阅更新</h3>
+            <p class="text-gray-400 mb-4">获取最新的题目和竞赛信息</p>
+            <form class="flex">
+              <input type="email" placeholder="你的邮箱地址" class="px-4 py-2 rounded-l-lg w-full focus:outline-none text-dark">
+              <button type="submit" class="bg-primary hover:bg-primary/90 transition-colors px-4 py-2 rounded-r-lg">
+                <i class="fa fa-paper-plane"></i>
+              </button>
+            </form>
+          </div>
+        </div>
+        
+        <div class="border-t border-gray-800 pt-8 mt-8 text-center text-gray-500 text-sm">
+          <p>&copy; CGQ CodeMaster. 保留所有权利。</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- JavaScript -->
+  <script>
+    // 导航栏滚动效果
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        navbar.classList.add('shadow-md');
+        navbar.classList.remove('bg-white/90');
+        navbar.classList.add('bg-white');
+      } else {
+        navbar.classList.remove('shadow-md');
+        navbar.classList.add('bg-white/90');
+        navbar.classList.remove('bg-white');
+      }
+    });
+    
+    // 移动端菜单切换
+    const menuToggle = document.getElementById('menu-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    
+    menuToggle.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+      const icon = menuToggle.querySelector('i');
+      if (mobileMenu.classList.contains('hidden')) {
+        icon.classList.remove('fa-times');
+        icon.classList.add('fa-bars');
+      } else {
+        icon.classList.remove('fa-bars');
+        icon.classList.add('fa-times');
+      }
+    });
+    
+    // 平滑滚动
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({
+            behavior: 'smooth'
+          });
+          
+          // 如果移动菜单是打开的，则关闭它
+          if (!mobileMenu.classList.contains('hidden')) {
+            mobileMenu.classList.add('hidden');
+            const icon = menuToggle.querySelector('i');
+            icon.classList.remove('fa-times');
+            icon.classList.add('fa-bars');
+          }
+        }
+      });
+    });
+    
+    // 倒计时功能
+    function updateCountdown() {
+      // 设置目标日期 - 这里使用示例日期
+      const targetDate = new Date();
+      targetDate.setDate(targetDate.getDate() + 15);
+      targetDate.setHours(8, 45, 33, 0);
+      
+      const now = new Date();
+      const difference = targetDate - now;
+      
+      if (difference > 0) {
+        const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((difference % (1000 * 60)) / 1000);
+        
+        document.getElementById('days').textContent = days.toString().padStart(2, '0');
+        document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+        document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+        document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+      }
+    }
+    
+    // 初始化倒计时并每秒更新
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>社区讨论 - CodeMaster</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#165DFF',
+            secondary: '#36CFC9',
+            accent: '#722ED1',
+          },
+        },
+      }
+    }
+  </script>
+  
+  <style type="text/tailwindcss">
+    @layer utilities {
+      .topic-card-hover {
+        @apply hover:shadow-md transition-all duration-300 hover:-translate-y-1;
+      }
+    }
+  </style>
+</head>
+<body class="bg-gray-50">
+  <!-- 导航栏复用现有样式 -->
+  <header class="fixed w-full top-0 z-50 bg-white/90 backdrop-blur-sm shadow-sm">
+    <div class="container mx-auto px-4">
+      <div class="flex justify-between items-center h-16">
+        <a href="/" class="flex items-center space-x-2">
+          <div class="w-10 h-10 rounded-lg bg-primary flex items-center justify-center">
+            <i class="fa fa-code text-white text-xl"></i>
+          </div>
+          <span class="text-xl font-bold text-primary">CodeMaster</span>
+        </a>
+        
+        <nav class="hidden md:flex space-x-6">
+          <a href="/" class="text-gray-700 hover:text-primary">首页</a>
+          <a href="/all_questions" class="text-gray-700 hover:text-primary">题库</a>
+          <a href="/contests" class="text-gray-700 hover:text-primary">竞赛</a>
+          <a href="/all_discussions" class="text-primary font-medium">讨论</a>
+        </nav>
+        
+        <div class="flex items-center space-x-4">
+          <a href="/login" class="text-gray-700 hover:text-primary">登录</a>
+          <a href="/register" class="px-4 py-2 bg-primary text-white rounded-md">注册</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="pt-24 pb-16 container mx-auto px-4">
+    <div class="mb-8">
+      <h1 class="text-3xl font-bold mb-2">社区讨论</h1>
+      <p class="text-gray-600">与开发者交流学习经验，分享解题思路</p>
+    </div>
+
+    <div class="flex flex-col sm:flex-row justify-between gap-4 mb-8">
+      <div class="relative w-full sm:w-96">
+        <input type="text" placeholder="搜索讨论主题..." 
+          class="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary/50 focus:border-primary">
+        <i class="fa fa-search absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"></i>
+      </div>
+      
+      <a href="/new_topic" class="px-4 py-2 bg-primary text-white rounded-lg flex items-center justify-center">
+        <i class="fa fa-plus mr-2"></i> 发布新主题
+      </a>
+    </div>
+
+    <!-- 分类标签 -->
+    <div class="flex flex-wrap gap-2 mb-8">
+      <button class="px-4 py-2 bg-primary text-white rounded-full text-sm">全部</button>
+      <button class="px-4 py-2 bg-white border border-gray-300 hover:bg-gray-50 rounded-full text-sm">题目讨论</button>
+      <button class="px-4 py-2 bg-white border border-gray-300 hover:bg-gray-50 rounded-full text-sm">算法学习</button>
+      <button class="px-4 py-2 bg-white border border-gray-300 hover:bg-gray-50 rounded-full text-sm">编程技巧</button>
+    </div>
+
+    <!-- 文章列表 -->
+    <div class="space-y-4">
+      <!-- 循环渲染文章列表 -->
+      {{#article_list}}
+      <div class="bg-white rounded-2xl p-6 topic-card-hover">
+        <div class="flex justify-between items-start">
+          <div>
+            <div class="flex items-center mb-2">
+              <span class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded mr-2">{{category}}</span>
+              <h3 class="text-lg font-bold">
+                <a href="/discussion/{{id}}" class="hover:text-primary">{{title}}</a>
+              </h3>
+            </div>
+            <p class="text-gray-700 mb-4 line-clamp-2">{{content}}</p>
+            <div class="flex items-center text-sm text-gray-500">
+              <span class="mr-4">作者: {{author_id}}</span>
+              <span class="mr-4"><i class="fa fa-clock-o mr-1"></i> {{create_time}}</span>
+              <span class="mr-4"><i class="fa fa-eye mr-1"></i> {{view_count}}</span>
+              <span><i class="fa fa-tag mr-1"></i> {{tags}}</span>
+            </div>
+          </div>
+          <div class="text-center">
+            <div class="text-xl font-bold text-primary">{{reply_count}}</div>
+            <div class="text-sm text-gray-500">回复</div>
+          </div>
+        </div>
+      </div>
+      {{/article_list}}
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>注册 - CodeMaster</title>
+  <!-- 引入Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- 引入Font Awesome -->
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+
+  <!-- 配置Tailwind自定义颜色和字体 -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#165DFF',
+            secondary: '#36CFC9',
+            accent: '#722ED1',
+            dark: '#1D2129',
+            light: '#F2F3F5'
+          },
+          fontFamily: {
+            inter: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      }
+    }
+  </script>
+
+  <style type="text/tailwindcss">
+    @layer utilities {
+      .content-auto {
+        content-visibility: auto;
+      }
+      .text-shadow {
+        text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      }
+      .transition-navbar {
+        transition: background-color 0.3s, box-shadow 0.3s, padding 0.3s;
+      }
+      .input-focus {
+        @apply focus:ring-2 focus:ring-primary/50 focus:border-primary focus:outline-none;
+      }
+      .password-strength-0 {
+        @apply bg-gray-200;
+      }
+      .password-strength-1 {
+        @apply bg-red-500;
+      }
+      .password-strength-2 {
+        @apply bg-orange-500;
+      }
+      .password-strength-3 {
+        @apply bg-yellow-500;
+      }
+      .password-strength-4 {
+        @apply bg-green-500;
+      }
+    }
+  </style>
+</head>
+
+<body class="font-inter bg-gray-50 text-dark antialiased min-h-screen">
+  <!-- 导航栏 -->
+  <header id="navbar" class="transition-navbar fixed w-full top-0 z-50 bg-white/90 backdrop-blur-sm shadow-sm">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-16 md:h-20">
+        <!-- Logo -->
+        <div class="flex items-center">
+          <a href="/" class="flex items-center space-x-2">
+            <div class="w-10 h-10 rounded-lg bg-primary flex items-center justify-center">
+              <i class="fa fa-code text-white text-xl"></i>
+            </div>
+            <span
+              class="text-xl font-bold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">CodeMaster</span>
+          </a>
+        </div>
+
+        <!-- 桌面导航 -->
+        <nav class="hidden md:flex space-x-8">
+          <a href="/" class="text-gray-700 hover:text-primary transition-colors font-medium flex items-center">
+            <i class="fa fa-home mr-1"></i> 首页
+          </a>
+          <a href="/all_questions"
+            class="text-gray-700 hover:text-primary transition-colors font-medium flex items-center">
+            <i class="fa fa-book mr-1"></i> 题库
+          </a>
+          <a href="/contests" class="text-gray-700 hover:text-primary transition-colors font-medium flex items-center">
+            <i class="fa fa-trophy mr-1"></i> 竞赛
+          </a>
+          <a href="/all_discussions" class="text-gray-700 hover:text-primary transition-colors font-medium flex items-center">
+            <i class="fa fa-comments mr-1"></i> 讨论
+          </a>
+          <a href="#" class="text-gray-700 hover:text-primary transition-colors font-medium flex items-center">
+            <i class="fa fa-briefcase mr-1"></i> 求职
+          </a>
+        </nav>
+
+        <!-- 登录/注册按钮 -->
+        <div class="hidden md:flex items-center space-x-4">
+          <a href="/login"
+            class="px-4 py-2 rounded-md text-primary border border-primary hover:bg-primary/5 transition-colors font-medium">登录</a>
+          <a href="#"
+            class="px-4 py-2 rounded-md bg-primary text-white hover:bg-primary/90 transition-colors font-medium shadow-sm hover:shadow">注册</a>
+        </div>
+
+        <!-- 移动端菜单按钮 -->
+        <button id="menu-toggle" class="md:hidden text-gray-700 focus:outline-none">
+          <i class="fa fa-bars text-xl"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- 移动端导航菜单 -->
+    <div id="mobile-menu" class="md:hidden hidden bg-white border-t shadow-md">
+      <div class="container mx-auto px-4 py-3 space-y-3">
+        <a href="/" class="block py-2 text-gray-700 hover:text-primary transition-colors font-medium">
+          <i class="fa fa-home mr-2"></i> 首页
+        </a>
+        <a href="/all_questions" class="block py-2 text-gray-700 hover:text-primary transition-colors font-medium">
+          <i class="fa fa-book mr-2"></i> 题库
+        </a>
+        <a href="/contests" class="block py-2 text-gray-700 hover:text-primary transition-colors font-medium">
+          <i class="fa fa-trophy mr-2"></i> 竞赛
+        </a>
+        <a href="/all_discussions" class="block py-2 text-gray-700 hover:text-primary transition-colors font-medium">
+          <i class="fa fa-comments mr-2"></i> 讨论
+        </a>
+        <a href="#" class="block py-2 text-gray-700 hover:text-primary transition-colors font-medium">
+          <i class="fa fa-briefcase mr-2"></i> 求职
+        </a>
+        <div class="flex space-x-3 pt-2 border-t">
+          <a href="/login"
+            class="flex-1 text-center px-4 py-2 rounded-md text-primary border border-primary hover:bg-primary/5 transition-colors font-medium">登录</a>
+          <a href="#"
+            class="flex-1 text-center px-4 py-2 rounded-md bg-primary text-white hover:bg-primary/90 transition-colors font-medium">注册</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主内容区 -->
+  <main class="pt-24 pb-16">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-md mx-auto">
+        <div class="text-center mb-10">
+          <h1 class="text-[clamp(1.5rem,3vw,2rem)] font-bold mb-2">创建账号</h1>
+          <p class="text-gray-600">加入我们的编程社区，开启你的编程进阶之旅</p>
+        </div>
+
+        <!-- 注册表单 -->
+        <div class="bg-white rounded-2xl shadow-sm p-8">
+          <form id="register-form">
+            <!-- 用户名 -->
+            <div class="mb-5">
+              <label for="username" class="block text-sm font-medium text-gray-700 mb-1">用户名</label>
+              <div class="relative">
+                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                  <i class="fa fa-user text-gray-400"></i>
+                </div>
+                <input type="text" id="username" name="username"
+                  class="block w-full pl-10 pr-3 py-3 border border-gray-300 rounded-lg input-focus transition-colors"
+                  placeholder="请设置用户名" required>
+                <div id="username-feedback" class="hidden absolute right-3 top-3 text-sm"></div>
+              </div>
+              <p class="mt-1 text-xs text-gray-500">用户名由字母、数字或下划线组成，长度为3-20个字符</p>
+            </div>
+
+            <!-- 邮箱 -->
+            <div class="mb-5">
+              <label for="email" class="block text-sm font-medium text-gray-700 mb-1">邮箱</label>
+              <div class="relative">
+                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                  <i class="fa fa-envelope text-gray-400"></i>
+                </div>
+                <input type="email" id="email" name="email"
+                  class="block w-full pl-10 pr-3 py-3 border border-gray-300 rounded-lg input-focus transition-colors"
+                  placeholder="请输入邮箱地址" required>
+                <div id="email-feedback" class="hidden absolute right-3 top-3 text-sm"></div>
+              </div>
+              <p class="mt-1 text-xs text-gray-500">我们将发送验证邮件到你的邮箱</p>
+            </div>
+
+            <!-- 密码 -->
+            <div class="mb-5">
+              <label for="password" class="block text-sm font-medium text-gray-700 mb-1">密码</label>
+              <div class="relative">
+                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                  <i class="fa fa-lock text-gray-400"></i>
+                </div>
+                <input type="password" id="password" name="password"
+                  class="block w-full pl-10 pr-10 py-3 border border-gray-300 rounded-lg input-focus transition-colors"
+                  placeholder="请设置密码" required>
+                <button type="button" id="toggle-password"
+                  class="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-400 hover:text-gray-600 transition-colors">
+                  <i class="fa fa-eye-slash"></i>
+                </button>
+              </div>
+
+              <!-- 密码强度指示器 -->
+              <div class="mt-2">
+                <div class="flex items-center justify-between mb-1">
+                  <p class="text-xs text-gray-500">密码强度</p>
+                  <p id="password-strength-text" class="text-xs text-gray-500">未输入</p>
+                </div>
+                <div class="h-1.5 w-full bg-gray-200 rounded-full overflow-hidden">
+                  <div id="password-strength-bar" class="h-full password-strength-0 transition-all duration-300"
+                    style="width: 0%"></div>
+                </div>
+              </div>
+              <p class="mt-1 text-xs text-gray-500">密码长度至少8位，包含字母和数字</p>
+            </div>
+
+            <!-- 确认密码 -->
+            <div class="mb-6">
+              <label for="confirm-password" class="block text-sm font-medium text-gray-700 mb-1">确认密码</label>
+              <div class="relative">
+                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                  <i class="fa fa-lock text-gray-400"></i>
+                </div>
+                <input type="password" id="confirm-password" name="confirm-password"
+                  class="block w-full pl-10 pr-3 py-3 border border-gray-300 rounded-lg input-focus transition-colors"
+                  placeholder="请再次输入密码" required>
+                <div id="confirm-feedback" class="hidden absolute right-3 top-3 text-sm"></div>
+              </div>
+            </div>
+
+            <!-- 同意条款 -->
+            <div class="mb-6 flex items-start">
+              <div class="flex items-center h-5">
+                <input id="terms" name="terms" type="checkbox"
+                  class="h-4 w-4 text-primary focus:ring-primary border-gray-300 rounded" required>
+              </div>
+              <div class="ml-3 text-sm">
+                <label for="terms" class="text-gray-600">我同意<a href="#"
+                    class="text-primary hover:text-primary/80 transition-colors">服务条款</a>和<a href="#"
+                    class="text-primary hover:text-primary/80 transition-colors">隐私政策</a></label>
+              </div>
+            </div>
+
+            <!-- 注册按钮 -->
+            <button type="submit"
+              class="w-full bg-primary hover:bg-primary/90 text-white font-medium py-3 px-4 rounded-lg transition-colors shadow-sm hover:shadow flex items-center justify-center">
+              <i class="fa fa-user-plus mr-2"></i> 注册账号
+            </button>
+          </form>
+
+          <!-- 分隔线 -->
+          <div class="my-6 flex items-center">
+            <div class="flex-grow border-t border-gray-300"></div>
+            <span class="flex-shrink mx-4 text-gray-500 text-sm">或使用以下方式注册</span>
+            <div class="flex-grow border-t border-gray-300"></div>
+          </div>
+
+          <!-- 第三方注册 -->
+          <div class="grid grid-cols-3 gap-3">
+            <button
+              class="flex items-center justify-center py-2 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors text-gray-700">
+              <i class="fa fa-github text-xl"></i>
+            </button>
+            <button
+              class="flex items-center justify-center py-2 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors text-gray-700">
+              <i class="fa fa-google text-xl"></i>
+            </button>
+            <button
+              class="flex items-center justify-center py-2 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors text-gray-700">
+              <i class="fa fa-weixin text-xl"></i>
+            </button>
+          </div>
+
+          <!-- 登录提示 -->
+          <div class="mt-8 text-center">
+            <p class="text-gray-600">
+              已有账号? <a href="/login" class="font-medium text-primary hover:text-primary/80 transition-colors">立即登录</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="bg-dark text-white pt-16 pb-8">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-10 mb-12">
+        <!-- 关于我们 -->
+        <div>
+          <div class="flex items-center space-x-2 mb-6">
+            <div class="w-10 h-10 rounded-lg bg-white flex items-center justify-center">
+              <i class="fa fa-code text-primary text-xl"></i>
+            </div>
+            <span class="text-xl font-bold">CodeMaster</span>
+          </div>
+          <p class="text-gray-400 mb-6">
+            专注于编程教育和技能提升的在线评测平台，助力每一位开发者成长。
+          </p>
+          <div class="flex space-x-4">
+            <a href="#" class="text-gray-400 hover:text-white transition-colors">
+              <i class="fa fa-github text-xl"></i>
+            </a>
+            <a href="#" class="text-gray-400 hover:text-white transition-colors">
+              <i class="fa fa-twitter text-xl"></i>
+            </a>
+            <a href="#" class="text-gray-400 hover:text-white transition-colors">
+              <i class="fa fa-linkedin text-xl"></i>
+            </a>
+            <a href="#" class="text-gray-400 hover:text-white transition-colors">
+              <i class="fa fa-weixin text-xl"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- 快速链接 -->
+        <div>
+          <h3 class="text-lg font-semibold mb-6">快速链接</h3>
+          <ul class="space-y-3">
+            <li><a href="#" class="text-gray-400 hover:text-white transition-colors">首页</a></li>
+            <li><a href="/all_questions" class="text-gray-400 hover:text-white transition-colors">题库</a></li>
+            <li><a href="/contests" class="text-gray-400 hover:text-white transition-colors">竞赛</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-white transition-colors">排行榜</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-white transition-colors">社区</a></li>
+          </ul>
+        </div>
+
+        <!-- 资源 -->
+        <div>
+          <h3 class="text-lg font-semibold mb-6">资源</h3>
+          <ul class="space-y-3">
+            <li><a href="#" class="text-gray-400 hover:text-white transition-colors">帮助中心</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-white transition-colors">教程</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-white transition-colors">API文档</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-white transition-colors">常见问题</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-white transition-colors">联系我们</a></li>
+          </ul>
+        </div>
+
+        <!-- 订阅 -->
+        <div>
+          <h3 class="text-lg font-semibold mb-6">订阅更新</h3>
+          <p class="text-gray-400 mb-4">获取最新的题目和竞赛信息</p>
+          <form class="flex">
+            <input type="email" placeholder="你的邮箱地址" class="px-4 py-2 rounded-l-lg w-full focus:outline-none text-dark">
+            <button type="submit" class="bg-primary hover:bg-primary/90 transition-colors px-4 py-2 rounded-r-lg">
+              <i class="fa fa-paper-plane"></i>
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <div class="border-t border-gray-800 pt-8 mt-8 text-center text-gray-500 text-sm">
+        <p>&copy; CGQ CodeMaster. 保留所有权利。</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JavaScript -->
+  <script>
+    // 导航栏滚动效果
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        navbar.classList.add('shadow-md');
+        navbar.classList.remove('bg-white/90');
+        navbar.classList.add('bg-white');
+      } else {
+        navbar.classList.remove('shadow-md');
+        navbar.classList.add('bg-white/90');
+        navbar.classList.remove('bg-white');
+      }
+    });
+
+    // 移动端菜单切换
+    const menuToggle = document.getElementById('menu-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    menuToggle.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+      const icon = menuToggle.querySelector('i');
+      if (mobileMenu.classList.contains('hidden')) {
+        icon.classList.remove('fa-times');
+        icon.classList.add('fa-bars');
+      } else {
+        icon.classList.remove('fa-bars');
+        icon.classList.add('fa-times');
+      }
+    });
+
+    // 密码显示/隐藏切换
+    const togglePassword = document.getElementById('toggle-password');
+    const passwordInput = document.getElementById('password');
+
+    togglePassword.addEventListener('click', () => {
+      // 切换类型
+      const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+      passwordInput.setAttribute('type', type);
+
+      // 切换图标
+      const icon = togglePassword.querySelector('i');
+      if (type === 'password') {
+        icon.classList.remove('fa-eye');
+        icon.classList.add('fa-eye-slash');
+      } else {
+        icon.classList.remove('fa-eye-slash');
+        icon.classList.add('fa-eye');
+      }
+    });
+
+    // 密码强度检测
+    const passwordStrengthBar = document.getElementById('password-strength-bar');
+    const passwordStrengthText = document.getElementById('password-strength-text');
+
+    passwordInput.addEventListener('input', () => {
+      const password = passwordInput.value;
+      let strength = 0;
+      let strengthLabel = '弱';
+
+      // 基础长度检查
+      if (password.length >= 8) {
+        strength += 1;
+      }
+
+      // 包含小写字母
+      if (/[a-z]/.test(password)) {
+        strength += 1;
+      }
+
+      // 包含大写字母
+      if (/[A-Z]/.test(password)) {
+        strength += 1;
+      }
+
+      // 包含数字
+      if (/[0-9]/.test(password)) {
+        strength += 1;
+      }
+
+      // 包含特殊字符
+      if (/[^A-Za-z0-9]/.test(password)) {
+        strength += 1;
+      }
+
+      // 限制最大值为4
+      strength = Math.min(strength, 4);
+
+      // 更新强度条
+      const width = (strength / 4) * 100;
+      passwordStrengthBar.style.width = `${width}%`;
+
+      // 更新强度文本和颜色
+      passwordStrengthBar.className = 'h-full transition-all duration-300';
+
+      switch (strength) {
+        case 0:
+          passwordStrengthBar.classList.add('password-strength-0');
+          passwordStrengthText.textContent = '未输入';
+          break;
+        case 1:
+          passwordStrengthBar.classList.add('password-strength-1');
+          passwordStrengthText.textContent = '弱';
+          passwordStrengthText.className = 'text-xs text-red-500';
+          break;
+        case 2:
+          passwordStrengthBar.classList.add('password-strength-2');
+          passwordStrengthText.textContent = '中';
+          passwordStrengthText.className = 'text-xs text-orange-500';
+          break;
+        case 3:
+          passwordStrengthBar.classList.add('password-strength-3');
+          passwordStrengthText.textContent = '良好';
+          passwordStrengthText.className = 'text-xs text-yellow-500';
+          break;
+        case 4:
+          passwordStrengthBar.classList.add('password-strength-4');
+          passwordStrengthText.textContent = '强';
+          passwordStrengthText.className = 'text-xs text-green-500';
+          break;
+      }
+
+      // 检查密码一致性
+      checkPasswordMatch();
+    });
+
+    // 用户名验证
+    const usernameInput = document.getElementById('username');
+    const usernameFeedback = document.getElementById('username-feedback');
+
+    usernameInput.addEventListener('input', () => {
+      const username = usernameInput.value;
+      const usernameRegex = /^[a-zA-Z0-9_]{3,20}$/;
+
+      if (username.length === 0) {
+        usernameFeedback.classList.add('hidden');
+        usernameInput.classList.remove('border-red-500', 'border-green-500');
+        usernameInput.classList.add('border-gray-300');
+        return;
+      }
+
+      if (usernameRegex.test(username)) {
+        usernameFeedback.innerHTML = '<i class="fa fa-check text-green-500"></i>';
+        usernameFeedback.classList.remove('hidden');
+        usernameInput.classList.remove('border-red-500', 'border-gray-300');
+        usernameInput.classList.add('border-green-500');
+      } else {
+        usernameFeedback.innerHTML = '<i class="fa fa-times text-red-500"></i>';
+        usernameFeedback.classList.remove('hidden');
+        usernameInput.classList.remove('border-green-500', 'border-gray-300');
+        usernameInput.classList.add('border-red-500');
+      }
+    });
+
+    // 邮箱验证
+    const emailInput = document.getElementById('email');
+    const emailFeedback = document.getElementById('email-feedback');
+
+    emailInput.addEventListener('input', () => {
+      const email = emailInput.value;
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      if (email.length === 0) {
+        emailFeedback.classList.add('hidden');
+        emailInput.classList.remove('border-red-500', 'border-green-500');
+        emailInput.classList.add('border-gray-300');
+        return;
+      }
+
+      if (emailRegex.test(email)) {
+        emailFeedback.innerHTML = '<i class="fa fa-check text-green-500"></i>';
+        emailFeedback.classList.remove('hidden');
+        emailInput.classList.remove('border-red-500', 'border-gray-300');
+        emailInput.classList.add('border-green-500');
+      } else {
+        emailFeedback.innerHTML = '<i class="fa fa-times text-red-500"></i>';
+        emailFeedback.classList.remove('hidden');
+        emailInput.classList.remove('border-green-500', 'border-gray-300');
+        emailInput.classList.add('border-red-500');
+      }
+    });
+
+    // 密码匹配检查
+    const confirmPasswordInput = document.getElementById('confirm-password');
+    const confirmFeedback = document.getElementById('confirm-feedback');
+
+    function checkPasswordMatch() {
+      const password = passwordInput.value;
+      const confirmPassword = confirmPasswordInput.value;
+
+      if (confirmPassword.length === 0) {
+        confirmFeedback.classList.add('hidden');
+        confirmPasswordInput.classList.remove('border-red-500', 'border-green-500');
+        confirmPasswordInput.classList.add('border-gray-300');
+        return;
+      }
+
+      if (password === confirmPassword) {
+        confirmFeedback.innerHTML = '<i class="fa fa-check text-green-500"></i>';
+        confirmFeedback.classList.remove('hidden');
+        confirmPasswordInput.classList.remove('border-red-500', 'border-gray-300');
+        confirmPasswordInput.classList.add('border-green-500');
+      } else {
+        confirmFeedback.innerHTML = '<i class="fa fa-times text-red-500"></i>';
+        confirmFeedback.classList.remove('hidden');
+        confirmPasswordInput.classList.remove('border-green-500', 'border-gray-300');
+        confirmPasswordInput.classList.add('border-red-500');
+      }
+    }
+
+    confirmPasswordInput.addEventListener('input', checkPasswordMatch);
+
+    // 表单提交处理
+    const registerForm = document.getElementById('register-form');
+    registerForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      // 获取表单数据
+      const username = document.getElementById('username').value;
+      const email = document.getElementById('email').value;
+      const password = document.getElementById('password').value;
+      const confirmPassword = document.getElementById('confirm-password').value;
+      const terms = document.getElementById('terms').checked;
+
+      // 客户端验证
+      if (!username || !email || !password || !confirmPassword) {
+        alert('请填写所有必填字段');
+        return;
+      }
+
+      if (password !== confirmPassword) {
+        alert('两次输入的密码不一致');
+        return;
+      }
+
+      if (password.length < 8) {
+        alert('密码长度至少8位');
+        return;
+      }
+
+      if (!terms) {
+        alert('请同意服务条款和隐私政策');
+        return;
+      }
+
+      try {
+        // 发送注册请求到后端API
+        const response = await fetch('/api/register', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            username: username,
+            email: email,
+            password: password
+          })
+        });
+
+        // 解析响应
+        const data = await response.json();
+
+        // 处理响应结果
+        if (data.success) {
+          alert(data.message);
+          // 注册成功后跳转到登录页
+          window.location.href = '/login';
+        } else {
+          alert(data.message);
+        }
+      } catch (error) {
+        console.error('注册请求失败:', error);
+        alert('注册失败，请稍后重试');
+      }
+    });
+
+    // 平滑滚动
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({
+            behavior: 'smooth'
+          });
+
+          // 如果移动菜单是打开的，则关闭它
+          if (!mobileMenu.classList.contains('hidden')) {
+            mobileMenu.classList.add('hidden');
+            const icon = menuToggle.querySelector('i');
+            icon.classList.remove('fa-times');
+            icon.classList.add('fa-bars');
+          }
+        }
+      });
+    });
+  </script>
+</body>
+
+</html>

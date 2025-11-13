@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{number}}. {{title}}</title>
+    <!-- 引入外部字体（提升排版质感） -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&family=Consolas:wght@400;700&display=swap" rel="stylesheet">
+    <!-- ACE编辑器核心 -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/ace/1.2.6/ace.js" type="text/javascript" charset="utf-8"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/ace/1.2.6/ext-language_tools.js" type="text/javascript" charset="utf-8"></script>
+    <!-- jQuery -->
+    <script src="http://code.jquery.com/jquery-2.1.1.min.js"></script>
+
+    <style>
+        /* 1. 基础重置与全局样式 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box; /* 统一盒模型 */
+        }
+
+        html, body {
+            width: 100%;
+            min-height: 100vh;
+            font-family: 'Roboto', sans-serif;
+            background-color: #f5f7fa;
+            color: #333;
+        }
+
+        /* 2. 语义化容器样式 */
+        header {
+            background-color: #2d3748; /* 深灰蓝主色调 */
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1); /* 增加阴影层次 */
+        }
+
+        main {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 1rem;
+        }
+
+        /* 3. 导航栏样式优化 */
+        .navbar {
+            display: flex; /* 弹性布局替代float */
+            align-items: center;
+            height: 60px; /* 提升导航栏高度 */
+            padding: 0 2rem;
+        }
+
+        .navbar a {
+            color: #e2e8f0;
+            text-decoration: none;
+            font-size: 1rem;
+            padding: 0 1rem;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            transition: background-color 0.3s ease; /* 平滑过渡 */
+        }
+
+        .navbar a:hover {
+            background-color: #3182ce; /* hover用蓝色替代绿色，更专业 */
+        }
+
+        .navbar .login {
+            margin-left: auto; /* 自动右对齐 */
+        }
+
+        /* 4. 题目与代码区布局（响应式核心） */
+        .problem-container {
+            display: flex;
+            flex-direction: row;
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+            min-height: 600px;
+        }
+
+        .problem-desc, .code-editor {
+            flex: 1; /* 平分宽度 */
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        /* 5. 题目描述样式 */
+        .problem-header {
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid #e2e8f0;
+            background-color: #edf2f7;
+        }
+
+        .problem-header h3 {
+            font-size: 1.25rem;
+            color: #2d3748;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .problem-header .star {
+            color: #ed8936; /* 星级用橙色突出 */
+            font-weight: bold;
+        }
+
+        .problem-content {
+            padding: 1.5rem;
+            height: calc(100% - 60px); /* 减去header高度 */
+            overflow-y: auto;
+        }
+
+        .problem-content pre {
+            font-family: 'Consolas', monospace;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: #2d3748;
+            white-space: pre-wrap; /* 自动换行 */
+        }
+
+        /* 6. ACE编辑器容器样式 */
+        .code-editor .ace_editor {
+            height: 100%;
+            border-radius: 8px;
+        }
+
+        /* 7. 提交区与结果区样式 */
+        .submit-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .result-panel {
+            flex: 1;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            padding: 1.5rem;
+            min-height: 150px;
+        }
+
+        .result-panel pre {
+            font-family: 'Consolas', monospace;
+            font-size: 0.95rem;
+            margin-top: 0.5rem;
+            padding: 0.5rem;
+            border-radius: 4px;
+            background-color: #f7fafc;
+            white-space: pre-wrap;
+        }
+
+        .submit-btn {
+            width: 140px;
+            height: 50px;
+            font-size: 1rem;
+            font-weight: 500;
+            background-color: #3182ce;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            background-color: #2b6cb0;
+            transform: translateY(-2px); /* 轻微上浮效果 */
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        /* 8. 滚动条美化 */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e0;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #a0aec0;
+        }
+
+        /* 9. 响应式适配（移动端优先） */
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 0 1rem;
+            }
+
+            .navbar a {
+                padding: 0 0.5rem;
+                font-size: 0.9rem;
+            }
+
+            .problem-container {
+                flex-direction: column; /* 移动端垂直堆叠 */
+                min-height: auto;
+            }
+
+            .code-editor {
+                height: 400px; /* 移动端固定代码区高度 */
+            }
+
+            .submit-container {
+                flex-direction: column-reverse; /* 按钮在下，结果在上 */
+                align-items: stretch;
+            }
+
+            .submit-btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 头部导航 -->
+    <header>
+        <nav class="navbar">
+            <a href="/">首页</a>
+            <a href="/all_questions">题库</a>
+            <a href="#">竞赛</a>
+            <a href="#">讨论</a>
+            <a href="#">求职</a>
+            <a href="#" class="login">登录</a>
+        </nav>
+    </header>
+
+    <!-- 主内容区 -->
+    <main>
+        <!-- 题目描述与代码编辑区 -->
+        <section class="problem-container">
+            <!-- 题目描述 -->
+            <div class="problem-desc">
+                <div class="problem-header">
+                    <h3>
+                        <span id="problem-number">{{number}}</span>. {{title}}
+                        <span class="star">{{star}}</span>
+                    </h3>
+                </div>
+                <div class="problem-content">
+                    <pre>{{desc}}</pre>
+                </div>
+            </div>
+
+            <!-- 代码编辑器 -->
+            <div class="code-editor">
+                <pre id="editor-container" class="ace_editor"><textarea class="ace_text-input">{{pre_code}}</textarea></pre>
+            </div>
+        </section>
+
+        <!-- 提交与结果区 -->
+        <section class="submit-container">
+            <!-- 结果展示面板 -->
+            <div class="result-panel" id="result-panel"></div>
+            
+            <!-- 提交按钮 -->
+            <button class="submit-btn" onclick="submitCode()">提交代码</button>
+        </section>
+    </main>
+
+    <script>
+        // 1. ACE编辑器初始化（保持原有功能）
+        let editor = ace.edit("editor-container");
+        editor.setTheme("ace/theme/monokai"); // 保留原有主题
+        editor.session.setMode("ace/mode/c_cpp"); // 保留C/C++模式
+        editor.setFontSize(16);
+        editor.getSession().setTabSize(4);
+        editor.setReadOnly(false);
+
+        // 启用自动补全
+        ace.require("ace/ext/language_tools");
+        editor.setOptions({
+            enableBasicAutocompletion: true,
+            enableSnippets: true,
+            enableLiveAutocompletion: true
+        });
+
+        // 2. 代码提交逻辑（修复原变量名bug，保持功能不变）
+        function submitCode() {
+            // 收集数据
+            const code = editor.getSession().getValue();
+            const problemNumber = document.getElementById("problem-number").textContent;
+            const judgeUrl = `/judge/${problemNumber}`;
+
+            // AJAX请求
+            $.ajax({
+                method: 'POST',
+                url: judgeUrl,
+                dataType: 'json',
+                contentType: 'application/json;charset=utf-8',
+                data: JSON.stringify({
+                    'code': code,
+                    'input': ''
+                }),
+                success: function (response) {
+                    renderResult(response); // 渲染结果
+                },
+                error: function (xhr) {
+                    // 网络错误处理
+                    const resultPanel = document.getElementById("result-panel");
+                    resultPanel.innerHTML = `<p style="color: #e53e3e;">请求失败：${xhr.statusText}</p>`;
+                }
+            });
+        }
+
+        // 3. 结果渲染函数（优化DOM操作，保持逻辑不变）
+        function renderResult(data) {
+            const resultPanel = document.getElementById("result-panel");
+            resultPanel.innerHTML = ""; // 清空历史结果
+
+            // 状态与原因
+            const status = data.status;
+            const reason = data.reason;
+
+            // 渲染原因标签
+            const reasonElement = document.createElement("p");
+            reasonElement.textContent = reason;
+            reasonElement.style.color = status === 0 ? "#22c55e" : "#e53e3e"; // 成功绿色，失败红色
+            resultPanel.appendChild(reasonElement);
+
+            // 成功时渲染输出与错误信息
+            if (status === 0) {
+                const stdout = data.stdout;
+                const stderr = data.stderr;
+
+                // 标准输出
+                if (stdout) {
+                    const stdoutTitle = document.createElement("p");
+                    stdoutTitle.textContent = "输出：";
+                    stdoutTitle.style.fontWeight = "500";
+                    stdoutTitle.style.marginTop = "1rem";
+
+                    const stdoutContent = document.createElement("pre");
+                    stdoutContent.textContent = stdout;
+
+                    resultPanel.appendChild(stdoutTitle);
+                    resultPanel.appendChild(stdoutContent);
+                }
+
+                // 标准错误
+                if (stderr) {
+                    const stderrTitle = document.createElement("p");
+                    stderrTitle.textContent = "错误：";
+                    stderrTitle.style.fontWeight = "500";
+                    stderrTitle.style.marginTop = "1rem";
+                    stderrTitle.style.color = "#e53e3e";
+
+                    const stderrContent = document.createElement("pre");
+                    stderrContent.textContent = stderr;
+                    stderrContent.style.color = "#e53e3e";
+
+                    resultPanel.appendChild(stderrTitle);
+                    resultPanel.appendChild(stderrContent);
+                }
+            }
+        }
+    </script>
+</body>
+</html>

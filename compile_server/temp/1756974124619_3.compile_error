@@ -1,0 +1,7 @@
+./temp/1756974124619_3.cpp: In member function ‘bool Solution::isPalindrome(int)’:
+./temp/1756974124619_3.cpp:69:9: error: expected ‘;’ before ‘return’
+   69 |         return true;
+      |         ^~~~~~
+./temp/1756974124619_3.cpp:70:5: warning: no return statement in function returning non-void [-Wreturn-type]
+   70 |     }
+      |     ^

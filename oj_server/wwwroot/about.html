@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>了解更多 - CodeMaster 在线编程评测平台</title>
+  <!-- 引入Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- 引入Font Awesome -->
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  
+  <!-- 配置Tailwind自定义颜色和字体 -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#165DFF',
+            secondary: '#36CFC9',
+            accent: '#722ED1',
+            dark: '#1D2129',
+            light: '#F2F3F5'
+          },
+          fontFamily: {
+            inter: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      }
+    }
+  </script>
+  
+  <style type="text/tailwindcss">
+    @layer utilities {
+      .content-auto {
+        content-visibility: auto;
+      }
+      .text-shadow {
+        text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      }
+      .transition-navbar {
+        transition: background-color 0.3s, box-shadow 0.3s, padding 0.3s;
+      }
+      .feature-card-hover {
+        transition: transform 0.3s, box-shadow 0.3s;
+      }
+      .feature-card-hover:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+      }
+      .timeline-item:not(:last-child)::before {
+        content: '';
+        position: absolute;
+        left: 19px;
+        top: 40px;
+        bottom: -40px;
+        width: 2px;
+        background-color: #e5e7eb;
+      }
+    }
+  </style>
+</head>
+<body class="font-inter bg-gray-50 text-dark antialiased">
+  <div class="container mx-auto flex flex-col min-h-screen">
+    <!-- 导航栏 -->
+    <header id="navbar" class="transition-navbar fixed w-full top-0 z-50 bg-white/90 backdrop-blur-sm shadow-sm">
+      <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-16 md:h-20">
+          <!-- Logo -->
+          <div class="flex items-center">
+            <a href="/" class="flex items-center space-x-2">
+              <div class="w-10 h-10 rounded-lg bg-primary flex items-center justify-center">
+                <i class="fa fa-code text-white text-xl"></i>
+              </div>
+              <span class="text-xl font-bold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">CodeMaster</span>
+            </a>
+          </div>
+          
+          <!-- 桌面导航 -->
+          <nav class="hidden md:flex space-x-8">
+            <a href="/" class="text-gray-700 hover:text-primary transition-colors font-medium flex items-center">
+              <i class="fa fa-home mr-1"></i> 首页
+            </a>
+            <a href="/all_questions" class="text-gray-700 hover:text-primary transition-colors font-medium flex items-center">
+              <i class="fa fa-book mr-1"></i> 题库
+            </a>
+            <a href="#" class="text-gray-700 hover:text-primary transition-colors font-medium flex items-center">
+              <i class="fa fa-trophy mr-1"></i> 竞赛
+            </a>
+            <a href="/all_discussions" class="text-gray-700 hover:text-primary transition-colors font-medium flex items-center">
+              <i class="fa fa-comments mr-1"></i> 讨论
+            </a>
+            <a href="#" class="text-gray-700 hover:text-primary transition-colors font-medium flex items-center">
+              <i class="fa fa-briefcase mr-1"></i> 求职
+            </a>
+            <a href="/about" class="text-primary border-b-2 border-primary font-medium flex items-center">
+              <i class="fa fa-info-circle mr-1"></i> 了解更多
+            </a>
+          </nav>
+          
+          <!-- 登录/注册按钮 -->
+          <div class="hidden md:flex items-center space-x-4">
+            <a href="#" class="px-4 py-2 rounded-md text-primary border border-primary hover:bg-primary/5 transition-colors font-medium">登录</a>
+            <a href="#" class="px-4 py-2 rounded-md bg-primary text-white hover:bg-primary/90 transition-colors font-medium shadow-sm hover:shadow">注册</a>
+          </div>
+          
+          <!-- 移动端菜单按钮 -->
+          <button id="menu-toggle" class="md:hidden text-gray-700 focus:outline-none">
+            <i class="fa fa-bars text-xl"></i>
+          </button>
+        </div>
+      </div>
+      
+      <!-- 移动端导航菜单 -->
+      <div id="mobile-menu" class="md:hidden hidden bg-white border-t shadow-md">
+        <div class="container mx-auto px-4 py-3 space-y-3">
+          <a href="/" class="block py-2 text-gray-700 hover:text-primary transition-colors font-medium">
+            <i class="fa fa-home mr-2"></i> 首页
+          </a>
+          <a href="/all_questions" class="block py-2 text-gray-700 hover:text-primary transition-colors font-medium">
+            <i class="fa fa-book mr-2"></i> 题库
+          </a>
+          <a href="#" class="block py-2 text-gray-700 hover:text-primary transition-colors font-medium">
+            <i class="fa fa-trophy mr-2"></i> 竞赛
+          </a>
+          <a href="/all_discussions" class="block py-2 text-gray-700 hover:text-primary transition-colors font-medium">
+            <i class="fa fa-comments mr-2"></i> 讨论
+          </a>
+          <a href="#" class="block py-2 text-gray-700 hover:text-primary transition-colors font-medium">
+            <i class="fa fa-briefcase mr-2"></i> 求职
+          </a>
+          <a href="/about" class="block py-2 text-primary font-medium">
+            <i class="fa fa-info-circle mr-2"></i> 了解更多
+          </a>
+          <div class="flex space-x-3 pt-2 border-t">
+            <a href="#" class="flex-1 text-center px-4 py-2 rounded-md text-primary border border-primary hover:bg-primary/5 transition-colors font-medium">登录</a>
+            <a href="#" class="flex-1 text-center px-4 py-2 rounded-md bg-primary text-white hover:bg-primary/90 transition-colors font-medium">注册</a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 主内容区 -->
+    <main class="flex-grow pt-16 md:pt-20">
+      <!-- 页面标题区域 -->
+      <section class="bg-gradient-to-br from-primary/5 to-accent/5 py-16 md:py-24">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <h1 class="text-[clamp(2rem,4vw,3rem)] font-bold mb-6 text-shadow">
+            关于 CodeMaster
+          </h1>
+          <p class="text-[clamp(1rem,2vw,1.25rem)] text-gray-600 max-w-3xl mx-auto leading-relaxed">
+            我们致力于打造国内领先的编程学习与评测平台，帮助每一位开发者提升技能、实现职业目标
+          </p>
+        </div>
+      </section>
+      
+      <!-- 平台简介 -->
+      <section class="py-20 bg-white">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex flex-col md:flex-row items-center gap-12">
+            <div class="md:w-1/2">
+              <h2 class="text-[clamp(1.5rem,3vw,2.25rem)] font-bold mb-6">我们的使命</h2>
+              <p class="text-gray-600 mb-6 leading-relaxed">
+                CodeMaster 成立于 2020 年，由一群热爱编程教育的资深工程师和教育专家共同创建。我们相信，编程能力是数字时代的核心竞争力，而高质量的编程教育应该触手可及。
+              </p>
+              <p class="text-gray-600 mb-8 leading-relaxed">
+                我们的使命是通过技术创新和优质内容，降低编程学习门槛，为学习者提供高效、系统的编程能力提升路径，帮助他们在学业和职业发展中取得成功。
+              </p>
+              <div class="flex flex-wrap gap-4">
+                <div class="flex items-center">
+                  <i class="fa fa-check-circle text-primary text-xl mr-2"></i>
+                  <span class="text-gray-700">3000+ 高质量编程题目</span>
+                </div>
+                <div class="flex items-center">
+                  <i class="fa fa-check-circle text-primary text-xl mr-2"></i>
+                  <span class="text-gray-700">100+ 行业专家参与内容建设</span>
+                </div>
+                <div class="flex items-center">
+                  <i class="fa fa-check-circle text-primary text-xl mr-2"></i>
+                  <span class="text-gray-700">80万+ 活跃用户</span>
+                </div>
+                <div class="flex items-center">
+                  <i class="fa fa-check-circle text-primary text-xl mr-2"></i>
+                  <span class="text-gray-700">500+ 合作企业认可</span>
+                </div>
+              </div>
+            </div>
+            <div class="md:w-1/2">
+              <div class="rounded-2xl overflow-hidden shadow-xl">
+                <img src="https://picsum.photos/id/0/800/600" alt="CodeMaster 平台展示" class="w-full h-auto object-cover">
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      
+      <!-- 核心优势 -->
+      <section class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center mb-16">
+            <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold mb-4">核心优势</h2>
+            <p class="text-gray-600 max-w-2xl mx-auto text-lg">CodeMaster 为何能成为开发者首选的编程学习平台</p>
+          </div>
+          
+          <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- 优势卡片 1 -->
+            <div class="bg-white rounded-2xl p-8 shadow-md feature-card-hover">
+              <div class="w-14 h-14 bg-primary/10 rounded-xl flex items-center justify-center mb-6 text-primary text-2xl">
+                <i class="fa fa-cubes"></i>
+              </div>
+              <h3 class="text-xl font-bold mb-3">体系化题库</h3>
+              <p class="text-gray-600">
+                题目按知识点、难度、应用场景分类，形成完整的学习路径。从基础语法到高级算法，从前端开发到后端架构，满足不同阶段和方向的学习需求。
+              </p>
+            </div>
+            
+            <!-- 优势卡片 2 -->
+            <div class="bg-white rounded-2xl p-8 shadow-md feature-card-hover">
+              <div class="w-14 h-14 bg-primary/10 rounded-xl flex items-center justify-center mb-6 text-primary text-2xl">
+                <i class="fa fa-line-chart"></i>
+              </div>
+              <h3 class="text-xl font-bold mb-3">智能学习分析</h3>
+              <p class="text-gray-600">
+                基于你的练习数据，生成个性化学习报告，精准定位薄弱环节，推荐针对性练习题目，让学习效率提升3倍以上。
+              </p>
+            </div>
+            
+            <!-- 优势卡片 3 -->
+            <div class="bg-white rounded-2xl p-8 shadow-md feature-card-hover">
+              <div class="w-14 h-14 bg-primary/10 rounded-xl flex items-center justify-center mb-6 text-primary text-2xl">
+                <i class="fa fa-code-fork"></i>
+              </div>
+              <h3 class="text-xl font-bold mb-3">多语言支持</h3>
+              <p class="text-gray-600">
+                支持 C、C++、Java、Python、JavaScript、Go 等 20+ 编程语言，同一题目可使用不同语言解答，灵活适配你的技术栈。
+              </p>
+            </div>
+            
+            <!-- 优势卡片 4 -->
+            <div class="bg-white rounded-2xl p-8 shadow-md feature-card-hover">
+              <div class="w-14 h-14 bg-primary/10 rounded-xl flex items-center justify-center mb-6 text-primary text-2xl">
+                <i class="fa fa-users"></i>
+              </div>
+              <h3 class="text-xl font-bold mb-3">专业社区支持</h3>
+              <p class="text-gray-600">
+                活跃的技术社区，汇聚行业专家和资深开发者。你可以提问、分享解题思路、参与技术讨论，快速解决学习难题。
+              </p>
+            </div>
+            
+            <!-- 优势卡片 5 -->
+            <div class="bg-white rounded-2xl p-8 shadow-md feature-card-hover">
+              <div class="w-14 h-14 bg-primary/10 rounded-xl flex items-center justify-center mb-6 text-primary text-2xl">
+                <i class="fa fa-certificate"></i>
+              </div>
+              <h3 class="text-xl font-bold mb-3">技能认证体系</h3>
+              <p class="text-gray-600">
+                完成特定领域的学习和考核后，可获得 CodeMaster 技能认证证书，该证书已被国内 500+ 科技企业认可。
+              </p>
+            </div>
+            
+            <!-- 优势卡片 6 -->
+            <div class="bg-white rounded-2xl p-8 shadow-md feature-card-hover">
+              <div class="w-14 h-14 bg-primary/10 rounded-xl flex items-center justify-center mb-6 text-primary text-2xl">
+                <i class="fa fa-mobile"></i>
+              </div>
+              <h3 class="text-xl font-bold mb-3">全平台适配</h3>
+              <p class="text-gray-600">
+                支持 Web、iOS、Android 多平台访问，随时随地刷题学习。内置代码编辑器支持语法高亮、自动补全，提供媲美本地 IDE 的编码体验。
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+      
+      <!-- 学习路径 -->
+      <section class="py-20 bg-white">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center mb-16">
+            <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold mb-4">个性化学习路径</h2>
+            <p class="text-gray-600 max-w-2xl mx-auto text-lg">根据你的目标和基础，选择最适合自己的学习路径</p>
+          </div>
+          
+          <div class="grid md:grid-cols-3 gap-8">
+            <!-- 路径卡片 1 -->
+            <div class="border border-gray-200 rounded-2xl overflow-hidden shadow-md hover:shadow-lg transition-shadow">
+              <div class="h-48 bg-gradient-to-r from-blue-500 to-primary flex items-center justify-center">
+                <i class="fa fa-graduation-cap text-white text-6xl"></i>
+              </div>
+              <div class="p-6">
+                <h3 class="text-xl font-bold mb-3">编程入门</h3>
+                <p class="text-gray-600 mb-4">适合零基础或入门级学习者，从编程基础开始，培养编程思维。</p>
+                <div class="space-y-2 mb-6">
+                  <div class="flex items-center">
+                    <i class="fa fa-check text-green-500 mr-2"></i>
+                    <span>编程基础概念</span>
+                  </div>
+                  <div class="flex items-center">
+                    <i class="fa fa-check text-green-500 mr-2"></i>
+                    <span>基本语法与数据类型</span>
+                  </div>
+                  <div class="flex items-center">
+                    <i class="fa fa-check text-green-500 mr-2"></i>
+                    <span>简单算法与逻辑</span>
+                  </div>
+                  <div class="flex items-center">
+                    <i class="fa fa-check text-green-500 mr-2"></i>
+                    <span>100+ 入门题目</span>
+                  </div>
+                </div>
+                <a href="#" class="inline-block w-full text-center py-3 bg-primary/10 text-primary rounded-lg font-medium hover:bg-primary/20 transition-colors">
+                  开始学习 <i class="fa fa-arrow-right ml-1"></i>
+                </a>
+              </div>
+            </div>
+            
+            <!-- 路径卡片 2 -->
+            <div class="border border-gray-200 rounded-2xl overflow-hidden shadow-md hover:shadow-lg transition-shadow">
+              <div class="h-48 bg-gradient-to-r from-purple-500 to-accent flex items-center justify-center">
+                <i class="fa fa-code text-white text-6xl"></i>
+              </div>
+              <div class="p-6">
+                <h3 class="text-xl font-bold mb-3">算法进阶</h3>
+                <p class="text-gray-600 mb-4">针对有一定基础，希望提升算法能力的学习者，备战面试。</p>
+                <div class="space-y-2 mb-6">
+                  <div class="flex items-center">
+                    <i class="fa fa-check text-green-500 mr-2"></i>
+                    <span>数据结构深入</span>
+                  </div>
+                  <div class="flex items-center">
+                    <i class="fa fa-check text-green-500 mr-2"></i>
+                    <span>高级算法思想</span>
+                  </div>
+                  <div class="flex items-center">
+                    <i class="fa fa-check text-green-500 mr-2"></i>
+                    <span>面试高频题</span>
+                  </div>
+                  <div class="flex items-center">
+                    <i class="fa fa-check text-green-500 mr-2"></i>
+                    <span>300+ 进阶题目</span>
+                  </div>
+                </div>
+                <a href="#" class="inline-block w-full text-center py-3 bg-accent/10 text-accent rounded-lg font-medium hover:bg-accent/20 transition-colors">
+                  开始学习 <i class="fa fa-arrow-right ml-1"></i>
+                </a>
+              </div>
+            </div>
+            
+            <!-- 路径卡片 3 -->
+            <div class="border border-gray-200 rounded-2xl overflow-hidden shadow-md hover:shadow-lg transition-shadow">
+              <div class="h-48 bg-gradient-to-r from-teal-500 to-secondary flex items-center justify-center">
+                <i class="fa fa-building text-white text-6xl"></i>
+              </div>
+              <div class="p-6">
+                <h3 class="text-xl font-bold mb-3">职业技能</h3>
+                <p class="text-gray-600 mb-4">面向求职和职业发展，聚焦特定技术领域的实战能力培养。</p>
+                <div class="space-y-2 mb-6">
+                  <div class="flex items-center">
+                    <i class="fa fa-check text-green-500 mr-2"></i>
+                    <span>前端/后端开发实战</span>
+                  </div>
+                  <div class="flex items-center">
+                    <i class="fa fa-check text-green-500 mr-2"></i>
+                    <span>系统设计</span>
+                  </div>
+                  <div class="flex items-center">
+                    <i class="fa fa-check text-green-500 mr-2"></i>
+                    <span>企业项目案例</span>
+                  </div>
+                  <div class="flex items-center">
+                    <i class="fa fa-check text-green-500 mr-2"></i>
+                    <span>200+ 实战题目</span>
+                  </div>
+                </div>
+                <a href="#" class="inline-block w-full text-center py-3 bg-secondary/10 text-secondary rounded-lg font-medium hover:bg-secondary/20 transition-colors">
+                  开始学习 <i class="fa fa-arrow-right ml-1"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      
+      <!-- 成功案例 -->
+      <section class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center mb-16">
+            <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold mb-4">用户成功案例</h2>
+            <p class="text-gray-600 max-w-2xl mx-auto text-lg">看看其他学习者如何通过 CodeMaster 实现自己的目标</p>
+          </div>
+          
+          <div class="grid md:grid-cols-2 gap-8">
+            <!-- 案例 1 -->
+            <div class="bg-white rounded-2xl p-8 shadow-md relative">
+              <div class="absolute -top-5 -left-5 text-primary/20 text-7xl">
+                <i class="fa fa-quote-left"></i>
+              </div>
+              <div class="relative z-10">
+                <p class="text-gray-600 mb-6 italic">
+                  "通过在 CodeMaster 上系统学习算法和数据结构，我在3个月内拿到了字节跳动和腾讯的offer。平台的题库覆盖了几乎所有面试高频题，智能推荐功能帮我精准弥补了知识盲点。"
+                </p>
+                <div class="flex items-center">
+                  <img src="https://picsum.photos/id/1012/100/100" alt="张明的头像" class="w-12 h-12 rounded-full object-cover mr-4">
+                  <div>
+                    <div class="font-bold">张明</div>
+                    <div class="text-gray-500 text-sm">字节跳动 算法工程师</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <!-- 案例 2 -->
+            <div class="bg-white rounded-2xl p-8 shadow-md relative">
+              <div class="absolute -top-5 -left-5 text-primary/20 text-7xl">
+                <i class="fa fa-quote-left"></i>
+              </div>
+              <div class="relative z-10">
+                <p class="text-gray-600 mb-6 italic">
+                  "作为一名非计算机专业的学生，CodeMaster 的入门路径帮助我从零开始学习编程。6个月后，我不仅获得了平台的Python技能认证，还在学校的编程竞赛中获得了一等奖，成功转专业到计算机系。"
+                </p>
+                <div class="flex items-center">
+                  <img src="https://picsum.photos/id/1027/100/100" alt="李婷的头像" class="w-12 h-12 rounded-full object-cover mr-4">
+                  <div>
+                    <div class="font-bold">李婷</div>
+                    <div class="text-gray-500 text-sm">清华大学 计算机系学生</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      
+      <!-- 发展历程 -->
+      <section class="py-20 bg-white">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center mb-16">
+            <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold mb-4">我们的发展历程</h2>
+            <p class="text-gray-600 max-w-2xl mx-auto text-lg">CodeMaster 一路走来的重要里程碑</p>
+          </div>
+          
+          <div class="relative max-w-3xl mx-auto">
+            <!-- 时间线 2020 -->
+            <div class="timeline-item relative pl-12 pb-12">
+              <div class="absolute left-0 w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center">
+                <i class="fa fa-rocket"></i>
+              </div>
+              <div class="font-bold text-xl mb-1">2020年3月</div>
+              <div class="text-gray-600">平台正式上线，初始题库包含500道编程题目，支持C、Java、Python三种语言</div>
+            </div>
+            
+            <!-- 时间线 2021 -->
+            <div class="timeline-item relative pl-12 pb-12">
+              <div class="absolute left-0 w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center">
+                <i class="fa fa-users"></i>
+              </div>
+              <div class="font-bold text-xl mb-1">2021年6月</div>
+              <div class="text-gray-600">用户突破10万，推出首个在线编程竞赛，题目数量扩展至1500道</div>
+            </div>
+            
+            <!-- 时间线 2022 -->
+            <div class="timeline-item relative pl-12 pb-12">
+              <div class="absolute left-0 w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center">
+                <i class="fa fa-certificate"></i>
+              </div>
+              <div class="font-bold text-xl mb-1">2022年11月</div>
+              <div class="text-gray-600">推出技能认证体系，与100+企业达成合作，认可平台认证证书</div>
+            </div>
+            
+            <!-- 时间线 2023 -->
+            <div class="timeline-item relative pl-12 pb-12">
+              <div class="absolute left-0 w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center">
+                <i class="fa fa-mobile"></i>
+              </div>
+              <div class="font-bold text-xl mb-1">2023年5月</div>
+              <div class="text-gray-600">发布移动应用，支持iOS和Android平台，实现全平台学习体验</div>
+            </div>
+            
+            <!-- 时间线 2024 -->
+            <div class="timeline-item relative pl-12">
+              <div class="absolute left-0 w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center">
+                <i class="fa fa-line-chart"></i>
+              </div>
+              <div class="font-bold text-xl mb-1">2024年至今</div>
+              <div class="text-gray-600">用户突破80万，题目数量超过3000道，支持20+编程语言，成为国内领先的编程学习平台</div>
+            </div>
+          </div>
+        </div>
+      </section>
+      
+      <!-- 常见问题 -->
+      <section class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center mb-16">
+            <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold mb-4">常见问题</h2>
+            <p class="text-gray-600 max-w-2xl mx-auto text-lg">关于 CodeMaster 的一些常见疑问解答</p>
+          </div>
+          
+          <div class="max-w-3xl mx-auto space-y-4">
+            <!-- 问题 1 -->
+            <div class="bg-white rounded-xl shadow-sm overflow-hidden">
+              <button class="faq-toggle w-full text-left px-6 py-4 focus:outline-none flex justify-between items-center">
+                <span class="font-medium text-lg">CodeMaster 是免费使用的吗？</span>
+                <i class="fa fa-chevron-down text-gray-400 transition-transform"></i>
+              </button>
+              <div class="faq-content hidden px-6 pb-4">
+                <p class="text-gray-600">
+                  CodeMaster 提供免费和付费两种模式。基础功能如题库练习、社区讨论等完全免费；高级功能如个性化学习计划、技能认证、企业内推等需要订阅会员服务。我们致力于让高质量的编程教育触手可及，免费用户也能获得良好的学习体验。
+                </p>
+              </div>
+            </div>
+            
+            <!-- 问题 2 -->
+            <div class="bg-white rounded-xl shadow-sm overflow-hidden">
+              <button class="faq-toggle w-full text-left px-6 py-4 focus:outline-none flex justify-between items-center">
+                <span class="font-medium text-lg">平台上的题目难度如何划分？</span>
+                <i class="fa fa-chevron-down text-gray-400 transition-transform"></i>
+              </button>
+              <div class="faq-content hidden px-6 pb-4">
+                <p class="text-gray-600">
+                  我们的题目难度分为三个等级：简单、中等和困难。简单题适合入门学习者巩固基础知识；中等题适合有一定基础的学习者提升编程能力；困难题则针对希望挑战自我、深入掌握算法思想的高级学习者。每个题目都有详细的难度标签和通过率数据，帮助你选择合适的题目进行练习。
+                </p>
+              </div>
+            </div>
+            
+            <!-- 问题 3 -->
+            <div class="bg-white rounded-xl shadow-sm overflow-hidden">
+              <button class="faq-toggle w-full text-left px-6 py-4 focus:outline-none flex justify-between items-center">
+                <span class="font-medium text-lg">技能认证对求职有帮助吗？</span>
+                <i class="fa fa-chevron-down text-gray-400 transition-transform"></i>
+              </button>
+              <div class="faq-content hidden px-6 pb-4">
+                <p class="text-gray-600">
+                  非常有帮助。CodeMaster 技能认证体系得到了国内500+科技企业的认可，包括字节跳动、腾讯、阿里、百度等知名企业。通过认证不仅能系统掌握相关技能，还能获得企业HR的特别关注，部分合作企业甚至会为优秀认证者提供绿色通道，优先获得面试机会。
+                </p>
+              </div>
+            </div>
+            
+            <!-- 问题 4 -->
+            <div class="bg-white rounded-xl shadow-sm overflow-hidden">
+              <button class="faq-toggle w-full text-left px-6 py-4 focus:outline-none flex justify-between items-center">
+                <span class="font-medium text-lg">如何参加平台上的编程竞赛？</span>
+                <i class="fa fa-chevron-down text-gray-400 transition-transform"></i>
+              </button>
+              <div class="faq-content hidden px-6 pb-4">
+                <p class="text-gray-600">
+                  注册用户均可免费参加公开竞赛。你可以在"竞赛"页面查看即将举行的竞赛列表，点击"报名"即可参与。竞赛开始前，系统会发送提醒通知。竞赛结束后，我们会公布排名和解题报告，并为表现优秀的选手提供奖励，包括会员时长、实体奖品和企业内推机会等。
+                </p>
+              </div>
+            </div>
+            
+            <!-- 问题 5 -->
+            <div class="bg-white rounded-xl shadow-sm overflow-hidden">
+              <button class="faq-toggle w-full text-left px-6 py-4 focus:outline-none flex justify-between items-center">
+                <span class="font-medium text-lg">遇到学习问题可以获得帮助吗？</span>
+                <i class="fa fa-chevron-down text-gray-400 transition-transform"></i>
+              </button>
+              <div class="faq-content hidden px-6 pb-4">
+                <p class="text-gray-600">
+                  当然可以。我们有多个渠道为你提供帮助：1) 社区讨论区可以提问交流；2) 每道题目都有详细的题解和讨论；3) 会员用户可以获得一对一的学习指导；4) 我们定期举办线上讲座和答疑活动，邀请行业专家分享经验。此外，你也可以通过客服邮箱联系我们获取支持。
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      
+      <!-- 联系我们 -->
+      <section class="py-20 bg-white">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-16">
+              <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold mb-4">联系我们</h2>
+              <p class="text-gray-600 max-w-2xl mx-auto text-lg">有任何问题或建议？请随时与我们联系</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-10">
+              <div>
+                <form class="space-y-6">
+                  <div>
+                    <label for="name" class="block text-gray-700 font-medium mb-2">姓名</label>
+                    <input type="text" id="name" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-colors" placeholder="请输入你的姓名">
+                  </div>
+                  
+                  <div>
+                    <label for="email" class="block text-gray-700 font-medium mb-2">邮箱</label>
+                    <input type="email" id="email" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-colors" placeholder="请输入你的邮箱">
+                  </div>
+                  
+                  <div>
+                    <label for="message" class="block text-gray-700 font-medium mb-2">留言</label>
+                    <textarea id="message" rows="4" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-colors" placeholder="请输入你的留言内容"></textarea>
+                  </div>
+                  
+                  <button type="submit" class="w-full py-3 bg-primary text-white rounded-lg font-medium hover:bg-primary/90 transition-colors shadow-sm hover:shadow">
+                    发送留言 <i class="fa fa-paper-plane ml-1"></i>
+                  </button>
+                </form>
+              </div>
+              
+              <div class="flex flex-col justify-between">
+                <div>
+                  <h3 class="text-xl font-bold mb-6">联系方式</h3>
+                  
+                  <div class="space-y-4">
+                    <div class="flex items-start">
+                      <div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center mr-4 flex-shrink-0">
+                        <i class="fa fa-envelope text-primary"></i>
+                      </div>
+                      <div>
+                        <div class="font-medium">邮箱</div>
+                        <a href="mailto:contact@codemaster.com" class="text-gray-600 hover:text-primary transition-colors">contact@codemaster.com</a>
+                      </div>
+                    </div>
+                    
+                    <div class="flex items-start">
+                      <div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center mr-4 flex-shrink-0">
+                        <i class="fa fa-phone text-primary"></i>
+                      </div>
+                      <div>
+                        <div class="font-medium">电话</div>
+                        <a href="tel:+8610123456789" class="text-gray-600 hover:text-primary transition-colors">+86 (10) 1234-5678</a>
+                      </div>
+                    </div>
+                    
+                    <div class="flex items-start">
+                      <div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center mr-4 flex-shrink-0">
+                        <i class="fa fa-map-marker text-primary"></i>
+                      </div>
+                      <div>
+                        <div class="font-medium">地址</div>
+                        <p class="text-gray-600">北京市海淀区中关村科技园区8号楼</p>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div class="mt-8">
+                    <h3 class="text-xl font-bold mb-4">关注我们</h3>
+                    <div class="flex space-x-4">
+                      <a href="#" class="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center text-gray-700 hover:bg-primary hover:text-white transition-colors">
+                        <i class="fa fa-weibo"></i>
+                      </a>
+                      <a href="#" class="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center text-gray-700 hover:bg-primary hover:text-white transition-colors">
+                        <i class="fa fa-weixin"></i>
+                      </a>
+                      <a href="#" class="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center text-gray-700 hover:bg-primary hover:text-white transition-colors">
+                        <i class="fa fa-github"></i>
+                      </a>
+                      <a href="#" class="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center text-gray-700 hover:bg-primary hover:text-white transition-colors">
+                        <i class="fa fa-twitter"></i>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+                
+                <div class="mt-10 md:mt-0">
+                  <div class="bg-gray-50 rounded-xl p-6">
+                    <h4 class="font-bold mb-3">工作时间</h4>
+                    <p class="text-gray-600 mb-2">周一至周五: 9:00 - 18:00</p>
+                    <p class="text-gray-600">周末及节假日: 10:00 - 16:00</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      
+      <!-- 行动召唤 -->
+      <section class="py-20 bg-gradient-to-r from-primary to-accent text-white">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold mb-6">准备好开始你的编程之旅了吗？</h2>
+          <p class="text-white/90 max-w-2xl mx-auto text-lg mb-10">加入 CodeMaster，提升编程技能，开启职业新篇章</p>
+          <a href="#" class="inline-block px-8 py-3 bg-white text-primary rounded-lg font-medium shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all text-lg">
+            立即注册，免费开始 <i class="fa fa-rocket ml-2"></i>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="bg-dark text-white pt-16 pb-8">
+      <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-10 mb-12">
+          <!-- 关于我们 -->
+          <div>
+            <div class="flex items-center space-x-2 mb-6">
+              <div class="w-10 h-10 rounded-lg bg-white flex items-center justify-center">
+                <i class="fa fa-code text-primary text-xl"></i>
+              </div>
+              <span class="text-xl font-bold">CodeMaster</span>
+            </div>
+            <p class="text-gray-400 mb-6">
+              专注于编程教育和技能提升的在线评测平台，助力每一位开发者成长。
+            </p>
+            <div class="flex space-x-4">
+              <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                <i class="fa fa-github text-xl"></i>
+              </a>
+              <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                <i class="fa fa-twitter text-xl"></i>
+              </a>
+              <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                <i class="fa fa-linkedin text-xl"></i>
+              </a>
+              <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                <i class="fa fa-weixin text-xl"></i>
+              </a>
+            </div>
+          </div>
+          
+          <!-- 快速链接 -->
+          <div>
+            <h3 class="text-lg font-semibold mb-6">快速链接</h3>
+            <ul class="space-y-3">
+              <li><a href="#" class="text-gray-400 hover:text-white transition-colors">首页</a></li>
+              <li><a href="/all_questions" class="text-gray-400 hover:text-white transition-colors">题库</a></li>
+              <li><a href="/contests" class="text-gray-400 hover:text-white transition-colors">竞赛</a></li>
+              <li><a href="#" class="text-gray-400 hover:text-white transition-colors">排行榜</a></li>
+              <li><a href="#" class="text-gray-400 hover:text-white transition-colors">社区</a></li>
+            </ul>
+          </div>
+          
+          <!-- 资源 -->
+          <div>
+            <h3 class="text-lg font-semibold mb-6">资源</h3>
+            <ul class="space-y-3">
+              <li><a href="#" class="text-gray-400 hover:text-white transition-colors">帮助中心</a></li>
+              <li><a href="#" class="text-gray-400 hover:text-white transition-colors">教程</a></li>
+              <li><a href="#" class="text-gray-400 hover:text-white transition-colors">API文档</a></li>
+              <li><a href="#" class="text-gray-400 hover:text-white transition-colors">常见问题</a></li>
+              <li><a href="#" class="text-gray-400 hover:text-white transition-colors">联系我们</a></li>
+            </ul>
+          </div>
+          
+          <!-- 订阅 -->
+          <div>
+            <h3 class="text-lg font-semibold mb-6">订阅更新</h3>
+            <p class="text-gray-400 mb-4">获取最新的题目和竞赛信息</p>
+            <form class="flex">
+              <input type="email" placeholder="你的邮箱地址" class="px-4 py-2 rounded-l-lg w-full focus:outline-none text-dark">
+              <button type="submit" class="bg-primary hover:bg-primary/90 transition-colors px-4 py-2 rounded-r-lg">
+                <i class="fa fa-paper-plane"></i>
+              </button>
+            </form>
+          </div>
+        </div>
+        
+        <div class="border-t border-gray-800 pt-8 mt-8 text-center text-gray-500 text-sm">
+          <p>&copy; CGQ CodeMaster. 保留所有权利。</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- JavaScript -->
+  <script>
+    // 导航栏滚动效果
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        navbar.classList.add('shadow-md');
+        navbar.classList.remove('bg-white/90');
+        navbar.classList.add('bg-white');
+      } else {
+        navbar.classList.remove('shadow-md');
+        navbar.classList.add('bg-white/90');
+        navbar.classList.remove('bg-white');
+      }
+    });
+    
+    // 移动端菜单切换
+    const menuToggle = document.getElementById('menu-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    
+    menuToggle.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+      const icon = menuToggle.querySelector('i');
+      if (mobileMenu.classList.contains('hidden')) {
+        icon.classList.remove('fa-times');
+        icon.classList.add('fa-bars');
+      } else {
+        icon.classList.remove('fa-bars');
+        icon.classList.add('fa-times');
+      }
+    });
+    
+    // 平滑滚动
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({
+            behavior: 'smooth'
+          });
+          
+          // 如果移动菜单是打开的，则关闭它
+          if (!mobileMenu.classList.contains('hidden')) {
+            mobileMenu.classList.add('hidden');
+            const icon = menuToggle.querySelector('i');
+            icon.classList.remove('fa-times');
+            icon.classList.add('fa-bars');
+          }
+        }
+      });
+    });
+    
+    // FAQ 折叠效果
+    const faqToggles = document.querySelectorAll('.faq-toggle');
+    faqToggles.forEach(toggle => {
+      toggle.addEventListener('click', () => {
+        const content = toggle.nextElementSibling;
+        const icon = toggle.querySelector('i');
+        
+        // 切换当前FAQ的显示状态
+        content.classList.toggle('hidden');
+        icon.classList.toggle('rotate-180');
+        
+        // 关闭其他打开的FAQ
+        faqToggles.forEach(otherToggle => {
+          if (otherToggle !== toggle) {
+            const otherContent = otherToggle.nextElementSibling;
+            const otherIcon = otherToggle.querySelector('i');
+            
+            if (!otherContent.classList.contains('hidden')) {
+              otherContent.classList.add('hidden');
+              otherIcon.classList.remove('rotate-180');
+            }
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
